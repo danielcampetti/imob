@@ -1,444 +1,567 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImobiAtende — Assistente de IA no WhatsApp para imobiliárias</title>
+<meta name="description" content="Sua imobiliária responde em segundos, 24 horas por dia. O ImobiAtende atende, qualifica e agenda visitas no WhatsApp, conectado à sua carteira real de imóveis.">
+<meta name="theme-color" content="#161826">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ImobiAtende — Assistente de IA no WhatsApp para imobiliárias">
+<meta property="og:description" content="Atendimento automático e qualificação de clientes no WhatsApp da sua imobiliária — 24 horas por dia.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://danielcampetti.github.io/imob/">
+<meta property="og:image" content="https://danielcampetti.github.io/imob/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161826'/%3E%3Cpath d='M16 7c-5 0-9 3.4-9 7.7 0 2.5 1.4 4.7 3.5 6.1v3.4l3.3-1.8c.7.1 1.4.2 2.2.2 5 0 9-3.4 9-7.9S21 7 16 7z' fill='%23b5abfc'/%3E%3C/svg%3E">
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_ds/nocturne-09543a8c-517d-45fa-b365-cea617932c68/styles.css">
+<script src="_ds/nocturne-09543a8c-517d-45fa-b365-cea617932c68/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
 <style>
+  @keyframes bubbleIn { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+  @keyframes dotPulse { 0%,60%,100% { opacity: .25 } 30% { opacity: 1 } }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: #FFFFFF; font-family: 'Instrument Sans', sans-serif; color: #1C2530; }
-  a { color: #0E1B2C; } a:hover { color: #1B8A4C; }
+  body { margin: 0; }
+  a:hover { color: var(--color-accent-300); }
+  ::-webkit-scrollbar { width: 8px; height: 8px }
+  ::-webkit-scrollbar-thumb { background: var(--color-neutral-800); border-radius: 8px }
+
+  /* ---- Responsivo: o layout base e as grades sao definidas em estilo inline,
+         por isso os ajustes de mobile precisam de !important ---- */
+  @media (max-width: 980px) {
+    [style*="max-width: 1180px"] { padding-left: 22px !important; padding-right: 22px !important; }
+    [style*="minmax(420px,"] { grid-template-columns: 1fr !important; }
+    [style*="grid-template-columns: 400px"] { grid-template-columns: 1fr !important; gap: 36px !important; }
+    [style*="1fr) 420px"] { grid-template-columns: 1fr !important; gap: 36px !important; }
+    [style*="1fr) 320px"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+    [style*="168px 264px"] { grid-template-columns: 1fr !important; }
+    [style*="grid-template-columns: repeat(3,"],
+    [style*="grid-template-columns: repeat(4,"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    h1 { font-size: 40px !important; }
+    h2 { font-size: 30px !important; }
+  }
+  @media (max-width: 480px) {
+    [style*="align-items: baseline; gap: 8px"] > span:last-child { display: none !important; }
+  }
+  @media (max-width: 900px) {
+    [style*="align-items: center; gap: 22px"] > a:not(.btn) { display: none !important; }
+  }
+  @media (max-width: 620px) {
+    [style*="max-width: 1180px"] { padding-left: 18px !important; padding-right: 18px !important; }
+    [style*="grid-template-columns: repeat(3,"],
+    [style*="grid-template-columns: repeat(4,"] { grid-template-columns: 1fr !important; gap: 20px !important; }
+    [style*="display: flex; gap: 10px"] { flex-wrap: wrap !important; }
+    h1 { font-size: 33px !important; }
+    h2 { font-size: 25px !important; }
+    table.table { font-size: 12px !important; }
+  }
 </style>
 </helmet>
 
-<div style="width: 100%; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;">
+<div style="background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); min-height: 100vh; overflow-x: hidden">
 
-  <!-- ============ NAV ============ -->
-  <nav style="position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid #E2E6EB;">
-    <div style="max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
-      <a href="#topo" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
-        <span style="width: 10px; height: 10px; border-radius: 50%; background: #2FB56A; display: inline-block;"></span>
-        <span style="font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 700; color: #0E1B2C;">ImobiAtende</span>
-      </a>
-      <div style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap;">
-        <a href="#como-funciona" style="font-size: 14px; color: #3A4656; text-decoration: none;" style-hover="color: #1B8A4C;">Como funciona</a>
-        <a href="#conversa" style="font-size: 14px; color: #3A4656; text-decoration: none;" style-hover="color: #1B8A4C;">Na prática</a>
-        <a href="#painel" style="font-size: 14px; color: #3A4656; text-decoration: none;" style-hover="color: #1B8A4C;">Painel</a>
-        <a href="#seguranca" style="font-size: 14px; color: #3A4656; text-decoration: none;" style-hover="color: #1B8A4C;">Segurança</a>
-        <a href="https://wa.me/5538997316735?text=Ol%C3%A1%2C%20estou%20interessado%20em%20conhecer%20os%20im%C3%B3veis%20da%20sua%20empresa" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background: #1B8A4C; color: #FFFFFF; text-decoration: none; font-family: 'Sora', sans-serif; font-size: 13.5px; font-weight: 600; padding: 10px 18px; border-radius: 24px;" style-hover="background: #15703D;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-          Testar agora
-        </a>
+  <div style="position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--color-bg) 82%, transparent)">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; gap: 28px">
+      <div style="display: flex; align-items: baseline; gap: 8px; margin-right: auto">
+        <span style="font-family: var(--font-heading); font-weight: 500; font-size: 19px; letter-spacing: -0.02em">ImobiAtende</span>
+        <span style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400)">IA no WhatsApp</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 22px; font-size: 13.5px">
+        <a href="#problema" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">O problema</a>
+        <a href="#funciona" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">Como funciona</a>
+        <a href="#conversa" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">A conversa</a>
+        <a href="#painel" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">Painel</a>
+        <a class="btn btn-primary" href="https://wa.me/5547992465067?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20ImobiAtende" target="_blank" rel="noopener">Agendar demonstração</a>
       </div>
     </div>
-  </nav>
+  </div>
 
-  <!-- ============ HERO ============ -->
-  <section id="topo" style="background: #0E1B2C; color: #FFFFFF; padding: clamp(56px, 9vw, 110px) 24px clamp(56px, 8vw, 100px);">
-    <div style="max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: center;">
-      <div style="display: flex; flex-direction: column; gap: 22px;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="width: 8px; height: 8px; border-radius: 50%; background: #2FB56A; display: inline-block;"></span>
-          <span style="font-family: 'Sora', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #8FA1B8;">Assistente de IA para WhatsApp</span>
+  <section style="max-width: 1180px; margin: 0 auto; padding: 72px 32px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 40px; align-items: center">
+    <div>
+      <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 28px">Assistente de IA para WhatsApp</div>
+      <h1 style="font-size: 48px; line-height: 1.06; letter-spacing: -0.03em; margin: 0 0 24px; max-width: 15ch">Sua imobiliária responde em segundos. Sempre.</h1>
+      <p style="font-size: 18px; line-height: 1.6; max-width: 46ch; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-wrap: pretty">Atendimento automático e qualificação de clientes no WhatsApp da sua imobiliária — 24 horas por dia.</p>
+      <div style="display: flex; gap: 10px; margin-top: 32px">
+        <a class="btn btn-primary" href="#demo" style="padding: 10px 18px; font-size: 14.5px">Ver demonstração de 10 min</a>
+        <a class="btn btn-secondary" href="#conversa" style="padding: 10px 18px; font-size: 14.5px">Ver uma conversa real</a>
+      </div>
+      <div style="display: flex; gap: 34px; margin-top: 56px; flex-wrap: wrap">
+        <div>
+          <div style="font-family: var(--font-heading); font-size: 26px; color: var(--color-accent-300)">24/7</div>
+          <div style="font-size: 12.5px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">Nenhum lead sem resposta</div>
         </div>
-        <h1 style="margin: 0; font-family: 'Sora', sans-serif; font-size: clamp(32px, 4.6vw, 52px); font-weight: 800; letter-spacing: -1px; line-height: 1.12;">Sua imobiliária atendendo no WhatsApp, <span style="color: #2FB56A;">24 horas por dia.</span></h1>
-        <p style="margin: 0; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.65; color: #C3CEDC; max-width: 480px;">O ImobiAtende responde na hora, envia fotos dos imóveis, qualifica o cliente e entrega ao corretor só quem tem real intenção de compra — com o resumo da conversa pronto.</p>
-        <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px;">
-          <a href="https://wa.me/5538997316735?text=Ol%C3%A1%2C%20estou%20interessado%20em%20conhecer%20os%20im%C3%B3veis%20da%20sua%20empresa" target="_blank" style="display: inline-flex; align-items: center; gap: 10px; background: #2FB56A; color: #0E1B2C; text-decoration: none; font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700; padding: 15px 26px; border-radius: 30px;" style-hover="background: #4BC77E;">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0E1B2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-            Falar com a assistente
-          </a>
-          <a href="#como-funciona" style="display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid #3C4E66; color: #C3CEDC; text-decoration: none; font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; padding: 15px 26px; border-radius: 30px;" style-hover="border-color: #2FB56A; color: #FFFFFF;">Ver como funciona</a>
+        <div>
+          <div style="font-family: var(--font-heading); font-size: 26px; color: var(--color-accent-300)">Segundos</div>
+          <div style="font-size: 12.5px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">Até o primeiro atendimento</div>
         </div>
-        <div style="display: flex; gap: 28px; flex-wrap: wrap; margin-top: 14px;">
-          <div><p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF;">24/7</p><p style="margin: 2px 0 0; font-size: 12.5px; color: #8FA1B8;">atendimento sem pausa</p></div>
-          <div><p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF;">Segundos</p><p style="margin: 2px 0 0; font-size: 12.5px; color: #8FA1B8;">para a primeira resposta</p></div>
-          <div><p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: #FFFFFF;">100%</p><p style="margin: 2px 0 0; font-size: 12.5px; color: #8FA1B8;">dos leads respondidos</p></div>
+        <div>
+          <div style="font-family: var(--font-heading); font-size: 26px; color: var(--color-accent-300)">Carteira real</div>
+          <div style="font-size: 12.5px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">Preço e disponibilidade do seu sistema</div>
         </div>
       </div>
+    </div>
 
-      <!-- Hero chat mockup -->
-      <div style="justify-self: center; width: 100%; max-width: 400px; background: #F4F6F8; border-radius: 20px; padding: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.35);">
-        <div style="display: flex; align-items: center; gap: 10px; padding: 0 4px 14px; border-bottom: 1px solid #E2E6EB;">
-          <div style="width: 34px; height: 34px; border-radius: 50%; background: #EAF5EE; display: flex; align-items: center; justify-content: center;">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1B8A4C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+    <div style="position: relative">
+      <div style="position: absolute; inset: -40px -30px; background: radial-gradient(55% 45% at 50% 25%, color-mix(in srgb, var(--color-accent) 20%, transparent), transparent 72%); filter: blur(12px); pointer-events: none"></div>
+      <dc-import name="Chat Imobiliaria" hint-size="620px,800px" style="position: relative"></dc-import>
+    </div>
+  </section>
+
+  <section id="problema" style="max-width: 1180px; margin: 0 auto; padding: 24px 32px 104px">
+    <div style="height: 1px; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent); margin-bottom: 56px"></div>
+    <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">O problema</div>
+    <h2 style="font-size: 36px; max-width: 22ch; margin: 0 0 48px; letter-spacing: -0.025em">Todo lead sem resposta é uma venda da concorrência.</h2>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px">
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 16px">
+        <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); margin-bottom: 10px">01</div>
+        <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">Leads que chegam à noite ou no fim de semana ficam sem resposta.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 16px">
+        <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); margin-bottom: 10px">02</div>
+        <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">Corretor perde horas respondendo as mesmas perguntas básicas.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 16px">
+        <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); margin-bottom: 10px">03</div>
+        <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">Curiosos misturados com compradores reais na mesma fila.</p>
+      </div>
+      <div style="border-top: 1px solid var(--color-divider); padding-top: 16px">
+        <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); margin-bottom: 10px">04</div>
+        <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">Demora no contato faz o cliente fechar com a concorrência.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="funciona" style="background: linear-gradient(180deg, var(--color-section) 0%, color-mix(in srgb, var(--color-section) 78%, var(--color-bg)) 100%); padding: 88px 0">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px">
+      <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 18px">Como funciona</div>
+      <h2 style="font-size: 36px; max-width: 24ch; margin: 0 0 56px; letter-spacing: -0.025em">Quatro etapas entre a mensagem e o corretor.</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px">
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px">
+            <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent-300); flex: none"></span>
+            <span style="height: 1px; flex: 1; background: color-mix(in srgb, var(--color-accent-200) 45%, transparent)"></span>
           </div>
-          <div>
-            <p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; color: #0E1B2C;">Fernanda · ImobiAtende</p>
-            <p style="margin: 1px 0 0; font-size: 10.5px; color: #1B8A4C;">online agora</p>
-          </div>
+          <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 8px">Etapa 1</div>
+          <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">Cliente chama no WhatsApp da imobiliária, a qualquer hora.</p>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px;">
-          <div style="align-self: flex-end; max-width: 80%; background: #DCEFE2; border-radius: 12px 12px 3px 12px; padding: 9px 13px;">
-            <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #1C2530;">Boa noite, vi um apartamento de 2 quartos no anúncio de vocês. Ainda está disponível?</p>
-            <p style="margin: 3px 0 0; font-size: 10px; color: #7C8A98; text-align: right;">21:47</p>
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px">
+            <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent-300); flex: none"></span>
+            <span style="height: 1px; flex: 1; background: color-mix(in srgb, var(--color-accent-200) 45%, transparent)"></span>
           </div>
-          <div style="align-self: flex-start; max-width: 80%; background: #FFFFFF; border-radius: 12px 12px 12px 3px; padding: 9px 13px; box-shadow: 0 1px 2px rgba(14,27,44,0.06);">
-            <p style="margin: 0 0 3px; font-size: 10.5px; font-weight: 600; color: #1B8A4C;">Fernanda · ImobiAtende</p>
-            <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #1C2530;">Olá! Tudo bem? Sim, temos duas unidades: uma de 68 m² no Centro e uma de 74 m² com sacada. Qual faixa de preço você tem em mente?</p>
-            <p style="margin: 3px 0 0; font-size: 10px; color: #7C8A98;">21:47</p>
+          <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 8px">Etapa 2</div>
+          <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">O assistente responde na hora: tira dúvidas e consulta a carteira de imóveis em tempo real.</p>
+        </div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px">
+            <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent-300); flex: none"></span>
+            <span style="height: 1px; flex: 1; background: color-mix(in srgb, var(--color-accent-200) 45%, transparent)"></span>
           </div>
-          <div style="align-self: flex-end; max-width: 80%; background: #DCEFE2; border-radius: 12px 12px 3px 12px; padding: 9px 13px;">
-            <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #1C2530;">Até uns 450 mil. Aceita financiamento?</p>
-            <p style="margin: 3px 0 0; font-size: 10px; color: #7C8A98; text-align: right;">21:48</p>
+          <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 8px">Etapa 3</div>
+          <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">Identifica o que o cliente procura, orçamento e intenção de compra.</p>
+        </div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px">
+            <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent-300); flex: none"></span>
           </div>
-          <div style="align-self: flex-start; display: flex; align-items: center; gap: 5px; background: #FFFFFF; border-radius: 12px; padding: 10px 14px; box-shadow: 0 1px 2px rgba(14,27,44,0.06);">
-            <span style="width: 6px; height: 6px; border-radius: 50%; background: #8FA1B8;"></span>
-            <span style="width: 6px; height: 6px; border-radius: 50%; background: #C3CEDC;"></span>
-            <span style="width: 6px; height: 6px; border-radius: 50%; background: #DCE3E9;"></span>
-          </div>
+          <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 8px">Etapa 4</div>
+          <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">Passa ao corretor só os contatos qualificados, com o resumo da conversa.</p>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; margin-top: 72px">
+        <div class="card" style="background: color-mix(in srgb, var(--color-bg) 55%, transparent); padding: 18px">
+          <div class="card-title" style="color: var(--color-text)">Atendimento 24/7</div>
+          <p class="card-body" style="font-size: 13.5px">Nenhum lead fica sem resposta, nem de madrugada.</p>
+        </div>
+        <div class="card" style="background: color-mix(in srgb, var(--color-bg) 55%, transparent); padding: 18px">
+          <div class="card-title" style="color: var(--color-text)">Resposta imediata</div>
+          <p class="card-body" style="font-size: 13.5px">O cliente é atendido em segundos, antes de procurar outra imobiliária.</p>
+        </div>
+        <div class="card" style="background: color-mix(in srgb, var(--color-bg) 55%, transparent); padding: 18px">
+          <div class="card-title" style="color: var(--color-text)">Corretor focado em quem compra</div>
+          <p class="card-body" style="font-size: 13.5px">A equipe recebe apenas contatos com real intenção de compra.</p>
+        </div>
+        <div class="card" style="background: color-mix(in srgb, var(--color-bg) 55%, transparent); padding: 18px">
+          <div class="card-title" style="color: var(--color-text)">Integração com a carteira</div>
+          <p class="card-body" style="font-size: 13.5px">Preço, metragem e disponibilidade direto do seu sistema.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ O PROBLEMA ============ -->
-  <section style="padding: clamp(56px, 8vw, 96px) 24px; background: #FFFFFF;">
-    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px;">
-      <div style="max-width: 640px;">
-        <p style="margin: 0 0 12px; font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #1B8A4C;">O problema</p>
-        <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-size: clamp(24px, 3.2vw, 36px); font-weight: 700; letter-spacing: -0.6px; line-height: 1.2; color: #0E1B2C;">Cada lead sem resposta é um negócio fechado na concorrência.</h2>
+  <section id="conversa" style="max-width: 1180px; margin: 0 auto; padding: 96px 32px">
+    <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">O que o vendedor recebe</div>
+    <h2 style="font-size: 36px; max-width: 26ch; margin: 0 0 12px; letter-spacing: -0.025em">Uma conversa às 21h47 chega ao corretor como um lead pronto.</h2>
+    <p style="max-width: 52ch; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 48px">A conversa começou às 21h47, fora do horário comercial. Este é o resumo que o corretor abre na manhã seguinte.</p>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--color-divider); border-radius: var(--radius-md); overflow: hidden">
+      <div style="background: var(--color-surface); padding: 22px 20px">
+        <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Cliente</div>
+        <div style="font-family: var(--font-heading); font-size: 19px">João M.</div>
+        <div style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 60%, transparent)">(47) 99999-1234</div>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px;">
-        <div style="background: #F4F6F8; border-radius: 14px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px;">
-          <span style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: #1B8A4C;">01</span>
-          <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #3A4656;">Leads que chegam à noite ou no fim de semana ficam sem resposta.</p>
-        </div>
-        <div style="background: #F4F6F8; border-radius: 14px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px;">
-          <span style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: #1B8A4C;">02</span>
-          <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #3A4656;">Corretor perde horas respondendo as mesmas perguntas básicas.</p>
-        </div>
-        <div style="background: #F4F6F8; border-radius: 14px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px;">
-          <span style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: #1B8A4C;">03</span>
-          <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #3A4656;">Curiosos misturados com compradores reais na mesma fila.</p>
-        </div>
-        <div style="background: #F4F6F8; border-radius: 14px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px;">
-          <span style="font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: #1B8A4C;">04</span>
-          <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #3A4656;">Demora no contato faz o cliente fechar com a concorrência.</p>
-        </div>
+      <div style="background: var(--color-surface); padding: 22px 20px">
+        <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Interesse</div>
+        <div style="font-family: var(--font-heading); font-size: 19px">Apto 2 quartos</div>
+        <div style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 60%, transparent)">Centro</div>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ COMO FUNCIONA ============ -->
-  <section id="como-funciona" style="padding: clamp(56px, 8vw, 96px) 24px; background: #F4F6F8;">
-    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px;">
-      <div style="max-width: 640px;">
-        <p style="margin: 0 0 12px; font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #1B8A4C;">Como funciona</p>
-        <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-size: clamp(24px, 3.2vw, 36px); font-weight: 700; letter-spacing: -0.6px; line-height: 1.2; color: #0E1B2C;">Do primeiro "oi" ao lead qualificado, em 4 etapas.</h2>
+      <div style="background: var(--color-surface); padding: 22px 20px">
+        <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Orçamento</div>
+        <div style="font-family: var(--font-heading); font-size: 19px">até R$ 450 mil</div>
+        <div style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 60%, transparent)">Financiamento: sim — todos os bancos</div>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px;">
-        <div style="background: #FFFFFF; border-radius: 14px; padding: 28px 24px; display: flex; flex-direction: column; gap: 14px;">
-          <div style="width: 46px; height: 46px; border-radius: 50%; background: #EAF5EE; border: 1.5px solid #BFE0CB; display: flex; align-items: center; justify-content: center;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-          </div>
-          <p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: #1B8A4C;">ETAPA 1</p>
-          <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #3A4656;"><strong style="color: #0E1B2C;">Cliente chama no WhatsApp</strong> da imobiliária, a qualquer hora.</p>
-        </div>
-        <div style="background: #FFFFFF; border-radius: 14px; padding: 28px 24px; display: flex; flex-direction: column; gap: 14px;">
-          <div style="width: 46px; height: 46px; border-radius: 50%; background: #EAF5EE; border: 1.5px solid #BFE0CB; display: flex; align-items: center; justify-content: center;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"></path></svg>
-          </div>
-          <p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: #1B8A4C;">ETAPA 2</p>
-          <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #3A4656;"><strong style="color: #0E1B2C;">A assistente responde na hora:</strong> tira dúvidas e consulta a carteira de imóveis em tempo real.</p>
-        </div>
-        <div style="background: #FFFFFF; border-radius: 14px; padding: 28px 24px; display: flex; flex-direction: column; gap: 14px;">
-          <div style="width: 46px; height: 46px; border-radius: 50%; background: #EAF5EE; border: 1.5px solid #BFE0CB; display: flex; align-items: center; justify-content: center;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0E1B2C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.35-4.35"></path></svg>
-          </div>
-          <p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: #1B8A4C;">ETAPA 3</p>
-          <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #3A4656;"><strong style="color: #0E1B2C;">Identifica o que o cliente procura,</strong> orçamento e intenção de compra.</p>
-        </div>
-        <div style="background: #0E1B2C; border-radius: 14px; padding: 28px 24px; display: flex; flex-direction: column; gap: 14px;">
-          <div style="width: 46px; height: 46px; border-radius: 50%; background: #1B2C42; display: flex; align-items: center; justify-content: center;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2FB56A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="m16 11 2 2 4-4"></path></svg>
-          </div>
-          <p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: #2FB56A;">ETAPA 4</p>
-          <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #C3CEDC;"><strong style="color: #FFFFFF;">Passa ao corretor só os contatos qualificados,</strong> com o resumo da conversa.</p>
-        </div>
+      <div style="background: var(--color-surface); padding: 22px 20px">
+        <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Status</div>
+        <span class="tag tag-accent">visita agendada — amanhã, 15h</span>
+      </div>
+      <div style="background: var(--color-surface); padding: 22px 20px">
+        <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Início</div>
+        <div style="font-family: var(--font-heading); font-size: 19px">21h47</div>
+        <div style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 60%, transparent)">fora do horário comercial</div>
+      </div>
+      <div style="background: var(--color-surface); padding: 22px 20px">
+        <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Corretor</div>
+        <div style="font-family: var(--font-heading); font-size: 19px">Rafael</div>
+        <div style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 60%, transparent)">dados já encaminhados</div>
       </div>
     </div>
   </section>
 
-  <!-- ============ CONVERSA NA PRÁTICA ============ -->
-  <section id="conversa" style="padding: clamp(56px, 8vw, 96px) 24px; background: #FFFFFF;">
-    <div style="max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: center;">
-      <div style="display: flex; flex-direction: column; gap: 20px;">
-        <p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #1B8A4C;">Na prática</p>
-        <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-size: clamp(24px, 3.2vw, 36px); font-weight: 700; letter-spacing: -0.6px; line-height: 1.2; color: #0E1B2C;">Enquanto a imobiliária estava fechada, o cliente foi atendido, qualificado e agendado.</h2>
-        <p style="margin: 0; font-size: 15.5px; line-height: 1.7; color: #5A6675;">A Fernanda envia fotos e detalhes direto da carteira, responde sobre financiamento e condomínio, e agenda a visita. O corretor recebe a ficha pronta:</p>
-        <div style="border: 1px solid #D4DBE2; border-radius: 14px; padding: 22px 24px; background: #FBFCFD; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 24px;">
-          <div><p style="margin: 0 0 2px; font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: #8FA1B8;">Cliente</p><p style="margin: 0; font-size: 13.5px; font-weight: 500; color: #1C2530;">João M. — (47) 99999-1234</p></div>
-          <div><p style="margin: 0 0 2px; font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: #8FA1B8;">Interesse</p><p style="margin: 0; font-size: 13.5px; font-weight: 500; color: #1C2530;">Apto 2 quartos — Centro</p></div>
-          <div><p style="margin: 0 0 2px; font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: #8FA1B8;">Orçamento</p><p style="margin: 0; font-size: 13.5px; font-weight: 500; color: #1C2530;">até R$ 450 mil</p></div>
-          <div><p style="margin: 0 0 2px; font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: #8FA1B8;">Status</p><p style="margin: 0; font-size: 13.5px; font-weight: 500; color: #1B8A4C;">visita agendada — amanhã, 15h</p></div>
+  <section style="max-width: 1180px; margin: 0 auto; padding: 0 32px 104px; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 64px; align-items: start">
+    <div style="background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--color-divider)">
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: var(--color-accent-800); color: var(--color-accent-100); display: grid; place-items: center; font-family: var(--font-heading); font-size: 14px">F</div>
+        <div style="margin-right: auto">
+          <div style="font-size: 13.5px; font-family: var(--font-heading)">Fernanda · ImobiAtende</div>
+          <div style="font-size: 11px; color: var(--color-accent-400)">envia fotos, plantas e documentos</div>
         </div>
+        <button class="btn btn-ghost" onClick="{{ replay2 }}" style="font-size: 12px">Repetir</button>
       </div>
-      <div style="justify-self: center; width: 100%; max-width: 420px; background: #F4F6F8; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 9px;">
-        <div style="align-self: flex-end; max-width: 78%; background: #DCEFE2; border-radius: 12px 12px 3px 12px; padding: 9px 13px;">
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #1C2530;">Oi, vocês têm apartamento com sacada no Centro?</p>
-          <p style="margin: 3px 0 0; font-size: 10px; color: #7C8A98; text-align: right;">14:22</p>
-        </div>
-        <div style="align-self: flex-start; max-width: 78%; background: #FFFFFF; border-radius: 12px 12px 12px 3px; padding: 9px 13px; box-shadow: 0 1px 2px rgba(14,27,44,0.06);">
-          <p style="margin: 0 0 3px; font-size: 10.5px; font-weight: 600; color: #1B8A4C;">Fernanda · ImobiAtende</p>
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #1C2530;">Temos sim — um apartamento de 2 quartos, 74 m², com sacada gourmet, andar alto. R$ 465.000.</p>
-          <p style="margin: 3px 0 0; font-size: 10px; color: #7C8A98;">14:22</p>
-        </div>
-        <div style="align-self: flex-end; max-width: 78%; background: #DCEFE2; border-radius: 12px 12px 3px 12px; padding: 9px 13px;">
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #1C2530;">Tem foto?</p>
-          <p style="margin: 3px 0 0; font-size: 10px; color: #7C8A98; text-align: right;">14:23</p>
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 92%;">
-          <div style="background: #FFFFFF; border-radius: 12px 12px 12px 3px; padding: 6px; box-shadow: 0 1px 2px rgba(14,27,44,0.06);">
-            <img src="uploads/2-54bdbb40.png" alt="Apto — sala e sacada" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block;" />
-            <p style="margin: 4px 4px 2px; font-size: 10px; color: #7C8A98; text-align: right;">14:23</p>
-          </div>
-          <div style="background: #FFFFFF; border-radius: 12px 12px 12px 3px; padding: 6px; box-shadow: 0 1px 2px rgba(14,27,44,0.06);">
-            <img src="uploads/1-5d3c7d3c.png" alt="Apto — suíte" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block;" />
-            <p style="margin: 4px 4px 2px; font-size: 10px; color: #7C8A98; text-align: right;">14:23</p>
-          </div>
-        </div>
-        <div style="align-self: flex-end; max-width: 78%; background: #DCEFE2; border-radius: 12px 12px 3px 12px; padding: 9px 13px;">
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #1C2530;">Gostei. Quero visitar!</p>
-          <p style="margin: 3px 0 0; font-size: 10px; color: #7C8A98; text-align: right;">14:25</p>
-        </div>
-        <div style="align-self: flex-start; max-width: 78%; background: #FFFFFF; border-radius: 12px 12px 12px 3px; padding: 9px 13px; box-shadow: 0 1px 2px rgba(14,27,44,0.06);">
-          <p style="margin: 0 0 3px; font-size: 10.5px; font-weight: 600; color: #1B8A4C;">Fernanda · ImobiAtende</p>
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #1C2530;">Perfeito! Temos horário amanhã às 10h ou às 15h. Qual prefere?</p>
-          <p style="margin: 3px 0 0; font-size: 10px; color: #7C8A98;">14:25</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CORRETOR FECHA PELO CHAT ============ -->
-  <section style="padding: clamp(56px, 8vw, 96px) 24px; background: #F4F6F8;">
-    <div style="max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: center;">
-      <div style="justify-self: center; width: 100%; max-width: 420px; background: #FFFFFF; border: 1px solid #E2E6EB; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 9px; order: 1;">
-        <div style="align-self: flex-end; max-width: 82%; background: #DCEFE2; border-radius: 12px 12px 3px 12px; padding: 9px 13px;">
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #1C2530;">fe, aquele Apartamento com 1 Quarto Moema eu vendi, marca como vendido pra mim</p>
-          <p style="margin: 3px 0 0; font-size: 10px; color: #7C8A98; text-align: right;">17:02</p>
-        </div>
-        <div style="align-self: flex-start; max-width: 82%; background: #F4F6F8; border-radius: 12px 12px 12px 3px; padding: 9px 13px;">
-          <p style="margin: 0 0 3px; font-size: 10.5px; font-weight: 600; color: #1B8A4C;">Fernanda · ImobiAtende</p>
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #1C2530;">Achei. Só confirma: Marco o <strong style="color: #1B8A4C;">A001</strong> — Apartamento com 1 Quarto Moema, Venda — como vendido. Confirma?</p>
-          <p style="margin: 3px 0 0; font-size: 10px; color: #7C8A98;">17:02</p>
-        </div>
-        <div style="align-self: flex-end; max-width: 82%; background: #DCEFE2; border-radius: 12px 12px 3px 12px; padding: 9px 13px;">
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #1C2530;">confirmo</p>
-          <p style="margin: 3px 0 0; font-size: 10px; color: #7C8A98; text-align: right;">17:03</p>
-        </div>
-        <div style="align-self: flex-start; max-width: 82%; background: #F4F6F8; border-radius: 12px 12px 12px 3px; padding: 9px 13px;">
-          <p style="margin: 0 0 3px; font-size: 10.5px; font-weight: 600; color: #1B8A4C;">Fernanda · ImobiAtende</p>
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #1C2530;">Feito! <strong style="color: #1B8A4C;">A001</strong> marcado como vendido. Quer registrar o desfecho do lead também?</p>
-          <p style="margin: 3px 0 0; font-size: 10px; color: #7C8A98;">17:03</p>
-        </div>
-        <div style="align-self: flex-end; max-width: 82%; background: #DCEFE2; border-radius: 12px 12px 3px 12px; padding: 9px 13px;">
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #1C2530;">Sim <strong style="color: #1B8A4C;">(47) 99246-5067</strong></p>
-          <p style="margin: 3px 0 0; font-size: 10px; color: #7C8A98; text-align: right;">17:04</p>
-        </div>
-        <div style="align-self: flex-start; max-width: 82%; background: #F4F6F8; border-radius: 12px 12px 12px 3px; padding: 9px 13px;">
-          <p style="margin: 0 0 3px; font-size: 10.5px; font-weight: 600; color: #1B8A4C;">Fernanda · ImobiAtende</p>
-          <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #1C2530;">Desfecho registrado. Tudo certo, boa venda!</p>
-          <p style="margin: 3px 0 0; font-size: 10px; color: #7C8A98;">17:05</p>
-        </div>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 20px; order: 2;">
-        <p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #1B8A4C;">Para o corretor</p>
-        <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-size: clamp(24px, 3.2vw, 36px); font-weight: 700; letter-spacing: -0.6px; line-height: 1.2; color: #0E1B2C;">O corretor fecha a venda pelo próprio WhatsApp.</h2>
-        <p style="margin: 0; font-size: 15.5px; line-height: 1.7; color: #5A6675;">Sem abrir painel: a Fernanda reconhece o código do imóvel e o telefone do cliente na conversa, e só grava depois de duas confirmações. A carteira e os relatórios são atualizados na hora.</p>
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <div style="display: flex; gap: 12px; align-items: flex-start;">
-            <svg style="flex-shrink: 0; margin-top: 2px;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle></svg>
-            <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #3A4656;">Linguagem natural — sem comandos, sem códigos decorados.</p>
-          </div>
-          <div style="display: flex; gap: 12px; align-items: flex-start;">
-            <svg style="flex-shrink: 0; margin-top: 2px;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle></svg>
-            <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #3A4656;">Confirmação em duas etapas antes de gravar qualquer coisa.</p>
-          </div>
-          <div style="display: flex; gap: 12px; align-items: flex-start;">
-            <svg style="flex-shrink: 0; margin-top: 2px;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle></svg>
-            <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: #3A4656;">O imóvel some das ofertas assim que é marcado como vendido.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PAINEL ============ -->
-  <section id="painel" style="padding: clamp(56px, 8vw, 96px) 24px; background: #FFFFFF;">
-    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px;">
-      <div style="max-width: 680px;">
-        <p style="margin: 0 0 12px; font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #1B8A4C;">Painel de controle</p>
-        <h2 style="margin: 0 0 14px; font-family: 'Sora', sans-serif; font-size: clamp(24px, 3.2vw, 36px); font-weight: 700; letter-spacing: -0.6px; line-height: 1.2; color: #0E1B2C;">A assistente atende, mas quem manda é você.</h2>
-        <p style="margin: 0; font-size: 15.5px; line-height: 1.7; color: #5A6675;">Acompanhe todas as conversas, assuma o chat com um clique, gerencie a carteira de imóveis e veja relatórios — tudo num painel simples.</p>
-      </div>
-
-      <!-- Mockup -->
-      <div style="border: 1px solid #D4DBE2; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 40px rgba(14,27,44,0.10);">
-        <div style="background: #0E1B2C; padding: 12px 18px; display: flex; align-items: center; gap: 10px;">
-          <span style="width: 7px; height: 7px; border-radius: 50%; background: #2FB56A;"></span>
-          <span style="font-family: 'Sora', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #C3CEDC;">ImobiAtende · Painel</span>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); min-height: 380px;">
-          <!-- lista -->
-          <div style="padding: 20px 18px; display: flex; flex-direction: column; gap: 10px; border-right: 1px solid #E2E6EB; background: #FBFCFD;">
-            <div style="display: flex; align-items: center; gap: 7px; background: #FFFFFF; border: 1px solid #DCE3E9; border-radius: 7px; padding: 9px 11px;">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8FA1B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.35-4.35"></path></svg>
-              <span style="font-size: 11.5px; color: #8FA1B8;">Buscar</span>
-            </div>
-            <p style="margin: 4px 0 0; font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; color: #8FA1B8;">Conversas</p>
-            <div style="border: 1px solid #1B8A4C; background: #FFFFFF; border-radius: 9px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-              <div><p style="margin: 0; font-size: 12.5px; font-weight: 600; color: #0E1B2C;">Marcos T.</p><p style="margin: 1px 0 0; font-size: 11px; color: #7C8A98;">Apto 1Q — Nações</p></div>
-              <span style="font-size: 10px; font-weight: 600; color: #1B8A4C; background: #EAF5EE; border-radius: 20px; padding: 3px 9px;">ImobiAtende</span>
-            </div>
-            <div style="border: 1px solid #E2E6EB; background: #FFFFFF; border-radius: 9px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-              <div><p style="margin: 0; font-size: 12.5px; font-weight: 600; color: #0E1B2C;">João M.</p><p style="margin: 1px 0 0; font-size: 11px; color: #7C8A98;">Apto 2Q — Centro</p></div>
-              <span style="font-size: 10px; font-weight: 600; color: #0E1B2C; background: #EEF1F4; border-radius: 20px; padding: 3px 9px;">agendado</span>
-            </div>
-            <div style="border: 1px solid #E2E6EB; background: #FFFFFF; border-radius: 9px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-              <div><p style="margin: 0; font-size: 12.5px; font-weight: 600; color: #0E1B2C;">Ana P.</p><p style="margin: 1px 0 0; font-size: 11px; color: #7C8A98;">Apto 1Q — Vila Nova</p></div>
-              <span style="font-size: 10px; font-weight: 600; color: #B0761A; background: #FBF3E4; border-radius: 20px; padding: 3px 9px;">aguardando corretor</span>
-            </div>
-          </div>
-          <!-- chat aberto -->
-          <div style="padding: 20px 18px; display: flex; flex-direction: column; gap: 12px;">
-            <div style="display: flex; align-items: center; justify-content: space-between;">
-              <p style="margin: 0; font-size: 12.5px; font-weight: 600; color: #0E1B2C;">Marcos T.</p>
-              <span style="font-size: 10px; color: #1B8A4C; font-weight: 600;">● online</span>
-            </div>
-            <div style="flex: 1; display: flex; flex-direction: column; gap: 9px;">
-              <div style="align-self: flex-end; max-width: 85%; background: #DCEFE2; border-radius: 9px 9px 2px 9px; padding: 9px 12px;">
-                <p style="margin: 0; font-size: 11.5px; line-height: 1.5; color: #1C2530;">Gostaria de saber sobre este apartamento de 1 quarto no bairro Nações.</p>
+      <div ref="{{ scroll2 }}" style="height: 470px; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{ chat2 }}" as="m" hint-placeholder-count="3">
+          <div style="animation: bubbleIn .35s ease both; display: flex; flex-direction: column; max-width: 84%; align-self: {{ m.align }}; align-items: {{ m.align }}">
+            <sc-if value="{{ m.isText }}" hint-placeholder-val="{{ true }}">
+              <div style="padding: 9px 12px; border-radius: 12px; font-size: 13.2px; line-height: 1.5; background: {{ m.bg }}; color: {{ m.fg }}">{{ m.text }}</div>
+            </sc-if>
+            <sc-if value="{{ m.isPhotos }}">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; border-radius: 12px; background: var(--color-accent-900)">
+                <img src="assets/imovel-varanda.jpg" alt="Varanda com vista" style="grid-column: span 2; width: 100%; height: 120px; border-radius: 8px; object-fit: cover">
+                <img src="assets/imovel-studio.jpg" alt="Quarto do apartamento" style="width: 100%; height: 88px; border-radius: 8px; object-fit: cover">
+                <img src="assets/imovel-cozinha.jpg" alt="Cozinha do apartamento" style="width: 100%; height: 88px; border-radius: 8px; object-fit: cover">
               </div>
-              <div style="align-self: flex-start; max-width: 85%; background: #F4F6F8; border-radius: 9px 9px 9px 2px; padding: 9px 12px;">
-                <p style="margin: 0; font-size: 11.5px; line-height: 1.5; color: #1C2530;">Claro! É um apartamento de 1 quarto com 45 m², sacada, 1 vaga de garagem, em prédio com portaria 24h.</p>
-              </div>
-              <div style="align-self: flex-end; max-width: 85%; background: #DCEFE2; border-radius: 9px 9px 2px 9px; padding: 9px 12px;">
-                <p style="margin: 0; font-size: 11.5px; line-height: 1.5; color: #1C2530;">Gostei muito, posso visitar?</p>
-              </div>
-            </div>
-            <button style="border: none; background: #1B8A4C; color: #FFFFFF; font-family: 'Sora', sans-serif; font-size: 12.5px; font-weight: 600; padding: 12px; border-radius: 9px; cursor: pointer; letter-spacing: 0.3px;">Assumir conversa</button>
+            </sc-if>
+            <div style="font-size: 10px; margin-top: 3px; color: color-mix(in srgb, var(--color-text) 40%, transparent)">{{ m.time }}</div>
           </div>
-        </div>
+        </sc-for>
+        <sc-if value="{{ typing2 }}">
+          <div style="align-self: flex-end; display: flex; gap: 4px; padding: 11px 13px; border-radius: 12px; background: var(--color-accent-900); animation: bubbleIn .3s ease both">
+            <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent-300); animation: dotPulse 1.1s infinite"></span>
+            <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent-300); animation: dotPulse 1.1s .15s infinite"></span>
+            <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent-300); animation: dotPulse 1.1s .3s infinite"></span>
+          </div>
+        </sc-if>
       </div>
-
-      <!-- Recursos -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;">
-        <div style="display: flex; gap: 14px; align-items: flex-start;">
-          <div style="flex-shrink: 0; width: 42px; height: 42px; border-radius: 10px; background: #EAF5EE; display: flex; align-items: center; justify-content: center;">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1B8A4C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-          </div>
-          <div>
-            <p style="margin: 0 0 4px; font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: #0E1B2C;">Assumir a conversa a qualquer momento</p>
-            <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #5A6675;">O corretor entra no chat com um clique e a assistente sai de cena. Sem cliente ouvindo duas vozes.</p>
-          </div>
+    </div>
+    <div style="padding-top: 12px">
+      <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">Conectado à carteira real</div>
+      <h2 style="font-size: 36px; max-width: 20ch; margin: 0 0 36px; letter-spacing: -0.025em">Fotos, preço e metragem vêm direto do seu sistema.</h2>
+      <div style="display: flex; flex-direction: column; gap: 22px; max-width: 46ch">
+        <div style="border-left: 1px solid var(--color-accent-700); padding-left: 16px">
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6">Sempre atualizados. O assistente nunca oferece um imóvel que já foi vendido ou alugado.</p>
         </div>
-        <div style="display: flex; gap: 14px; align-items: flex-start;">
-          <div style="flex-shrink: 0; width: 42px; height: 42px; border-radius: 10px; background: #EAF5EE; display: flex; align-items: center; justify-content: center;">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1B8A4C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M10 21v-6h4v6"></path></svg>
-          </div>
-          <div>
-            <p style="margin: 0 0 4px; font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: #0E1B2C;">Gestão da carteira</p>
-            <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #5A6675;">Cadastre imóveis, atualize preço, marque como vendido ou alugado. A assistente usa a informação nova na hora.</p>
-          </div>
+        <div style="border-left: 1px solid var(--color-accent-700); padding-left: 16px">
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6">Documentos e plantas são enviados na hora, sem depender do corretor.</p>
         </div>
-        <div style="display: flex; gap: 14px; align-items: flex-start;">
-          <div style="flex-shrink: 0; width: 42px; height: 42px; border-radius: 10px; background: #EAF5EE; display: flex; align-items: center; justify-content: center;">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1B8A4C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 13h6M9 17h6"></path></svg>
-          </div>
-          <div>
-            <p style="margin: 0 0 4px; font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: #0E1B2C;">Descrição dos imóveis</p>
-            <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #5A6675;">Você define o que a assistente sabe sobre cada imóvel. Ela nunca inventa nada além disso.</p>
-          </div>
-        </div>
-        <div style="display: flex; gap: 14px; align-items: flex-start;">
-          <div style="flex-shrink: 0; width: 42px; height: 42px; border-radius: 10px; background: #EAF5EE; display: flex; align-items: center; justify-content: center;">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1B8A4C" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-          </div>
-          <div>
-            <p style="margin: 0 0 4px; font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: #0E1B2C;">Perfis de acesso</p>
-            <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #5A6675;">Administrador, operador e atendente — cada um com o acesso certo, nem mais, nem menos.</p>
-          </div>
+        <div style="border-left: 1px solid var(--color-accent-700); padding-left: 16px">
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6">Você define o que o assistente sabe sobre cada imóvel: características, condomínio, documentação, condições de negociação. Ele nunca inventa nada além disso.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ SEGURANÇA / ARQUITETURA ============ -->
-  <section id="seguranca" style="padding: clamp(56px, 8vw, 96px) 24px; background: #0E1B2C;">
-    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px;">
-      <div style="max-width: 680px;">
-        <p style="margin: 0 0 12px; font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #2FB56A;">Tecnologia séria</p>
-        <h2 style="margin: 0 0 14px; font-family: 'Sora', sans-serif; font-size: clamp(24px, 3.2vw, 36px); font-weight: 700; letter-spacing: -0.6px; line-height: 1.2; color: #FFFFFF;">Infraestrutura de empresa de software, não gambiarra.</h2>
-        <p style="margin: 0; font-size: 15.5px; line-height: 1.7; color: #C3CEDC;">Da mensagem do cliente à resposta inteligente em segundos — pelo caminho oficial.</p>
+  <section style="border-top: 1px solid var(--color-divider); border-bottom: 1px solid var(--color-divider); background: color-mix(in srgb, var(--color-surface) 45%, var(--color-bg))">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 88px 32px; display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 64px; align-items: center">
+      <div>
+        <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">Registro seguro, direto do chat</div>
+        <h2 style="font-size: 36px; max-width: 22ch; margin: 0 0 28px; letter-spacing: -0.025em">O corretor fecha a venda pelo próprio WhatsApp.</h2>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; max-width: 48ch">
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.6">
+            <span style="width: 18px; height: 1px; background: var(--color-accent); margin-top: 13px; flex: none"></span>
+            <span>Corretor recebe em seu WhatsApp o telefone e um resumo da conversa e dos interesses do cliente.</span>
+          </li>
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.6">
+            <span style="width: 18px; height: 1px; background: var(--color-accent); margin-top: 13px; flex: none"></span>
+            <span>A assistente reconhece o código do imóvel (A001) e o telefone do cliente na conversa.</span>
+          </li>
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.6">
+            <span style="width: 18px; height: 1px; background: var(--color-accent); margin-top: 13px; flex: none"></span>
+            <span>Nada é gravado sem confirmação: são duas etapas antes de marcar como vendido e registrar o desfecho.</span>
+          </li>
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.6">
+            <span style="width: 18px; height: 1px; background: var(--color-accent); margin-top: 13px; flex: none"></span>
+            <span>A carteira e os relatórios são atualizados na hora — sem abrir nenhum painel.</span>
+          </li>
+        </ul>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
-        <div style="background: #1B2C42; border-radius: 14px; padding: 28px 24px; display: flex; flex-direction: column; gap: 12px;">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2FB56A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .42-8.98 6 6 0 0 0-11.7 1.62A3.75 3.75 0 0 0 6.75 19h10.75z"></path></svg>
-          <p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: #FFFFFF;">Infraestrutura em nuvem</p>
-          <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #8FA1B8;">Servidor dedicado, disponível 24/7 — sem depender do computador da imobiliária.</p>
+      <div style="background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <div style="width: 30px; height: 30px; border-radius: 50%; background: var(--color-accent-800); color: var(--color-accent-100); display: grid; place-items: center; font-family: var(--font-heading); font-size: 13px">F</div>
+          <div style="font-size: 12.5px; color: color-mix(in srgb, var(--color-text) 60%, transparent)">Fernanda · ImobiAtende → corretor</div>
         </div>
-        <div style="background: #1B2C42; border-radius: 14px; padding: 28px 24px; display: flex; flex-direction: column; gap: 12px;">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2FB56A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
-          <p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: #FFFFFF;">API oficial da Meta</p>
-          <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #8FA1B8;">Número verificado, sem risco de bloqueio do WhatsApp.</p>
-        </div>
-        <div style="background: #1B2C42; border-radius: 14px; padding: 28px 24px; display: flex; flex-direction: column; gap: 12px;">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2FB56A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 1 3 3v1a3 3 0 0 1 3 3 3 3 0 0 1 1.5 5.6A3 3 0 0 1 18 20a3 3 0 0 1-3 2 3 3 0 0 1-6 0 3 3 0 0 1-3-2 3 3 0 0 1-1.5-5.4A3 3 0 0 1 6 9a3 3 0 0 1 3-3V5a3 3 0 0 1 3-3z"></path><path d="M12 8v8M9 12h6"></path></svg>
-          <p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: #FFFFFF;">IA da Anthropic (Claude)</p>
-          <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #8FA1B8;">Inteligência artificial de ponta, líder de mercado em conversas naturais e seguras.</p>
-        </div>
-        <div style="background: #1B2C42; border-radius: 14px; padding: 28px 24px; display: flex; flex-direction: column; gap: 12px;">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2FB56A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"></path></svg>
-          <p style="margin: 0; font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: #FFFFFF;">Resposta em segundos</p>
-          <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: #8FA1B8;">O ciclo completo acontece antes de o cliente perder o interesse.</p>
+        <div style="align-self: flex-start; max-width: 96%; padding: 12px 14px; border-radius: 12px; background: var(--color-accent-900); color: var(--color-accent-100); font-size: 13.4px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px">
+          <div>Lead encaminhado para você (registro do que foi enviado):</div>
+          <div><span style="color: color-mix(in srgb, var(--color-accent-100) 62%, transparent)">Cliente:</span> Daniel Campetti</div>
+          <div><span style="color: color-mix(in srgb, var(--color-accent-100) 62%, transparent)">WhatsApp:</span> 554792465067</div>
+          <div><span style="color: color-mix(in srgb, var(--color-accent-100) 62%, transparent)">Resumo:</span> Cliente procura apartamento de 2 quartos no Centro para compra, orçamento até 800k. Se interessou pelo A006 (Centro, 2 quartos, 68m², R$ 820.000) e quer negociar um desconto de R$ 20.000. Já recebeu 3 fotos do imóvel.</div>
+          <div style="font-size: 10px; align-self: flex-end; color: color-mix(in srgb, var(--color-accent-200) 55%, transparent)">17:06</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ CTA FINAL ============ -->
-  <section style="padding: clamp(64px, 10vw, 120px) 24px; background: #FFFFFF;">
-    <div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center;">
-      <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -0.8px; line-height: 1.15; color: #0E1B2C;">Pronto para nunca mais perder um cliente por falta de resposta?</h2>
-      <p style="margin: 0; font-size: clamp(15px, 1.6vw, 17px); line-height: 1.65; color: #5A6675;">Agende uma demonstração gratuita de 10 minutos, na sua imobiliária ou por vídeo — ou converse agora com a assistente e veja com seus próprios olhos.</p>
-      <a href="https://wa.me/5538997316735?text=Ol%C3%A1%2C%20estou%20interessado%20em%20conhecer%20os%20im%C3%B3veis%20da%20sua%20empresa" target="_blank" style="display: inline-flex; align-items: center; gap: 12px; background: #1B8A4C; color: #FFFFFF; text-decoration: none; font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 700; padding: 18px 34px; border-radius: 34px; box-shadow: 0 10px 30px rgba(27,138,76,0.30);" style-hover="background: #15703D;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-        Falar com a assistente agora
-      </a>
-      <p style="margin: 0; font-size: 13px; color: #8FA1B8;">Sem compromisso. A conversa abre direto no seu WhatsApp.</p>
+  <section id="painel" style="max-width: 1180px; margin: 0 auto; padding: 96px 32px">
+    <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">Painel de controle</div>
+    <h2 style="font-size: 36px; margin: 0 0 12px; letter-spacing: -0.025em">O assistente atende, mas quem manda é você.</h2>
+    <p style="max-width: 50ch; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 44px">Conversas, carteira, usuários e escala num só lugar. O corretor entra no chat com um clique e o bot sai de cena.</p>
+
+    <div style="border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; background: var(--color-surface); display: grid; grid-template-columns: 168px 264px minmax(0, 1fr)">
+      <div style="padding: 16px 12px; background: color-mix(in srgb, var(--color-bg) 60%, var(--color-surface)); display: flex; flex-direction: column; gap: 2px">
+        <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); padding: 4px 8px 12px">ImobiAtende · Painel</div>
+        <div style="font-size: 13px; padding: 7px 9px; border-radius: 6px; background: var(--color-accent-900); color: var(--color-accent-100)">Conversas</div>
+        <div style="font-size: 13px; padding: 7px 9px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">Relatórios</div>
+        <div style="font-size: 13px; padding: 7px 9px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">Imóveis</div>
+        <div style="font-size: 13px; padding: 7px 9px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">Usuários</div>
+        <div style="font-size: 13px; padding: 7px 9px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">Grupos</div>
+        <div style="font-size: 13px; padding: 7px 9px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">Escala</div>
+        <div style="font-size: 13px; padding: 7px 9px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">Financeiro</div>
+        <div style="font-size: 13px; padding: 7px 9px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">Configurações</div>
+      </div>
+
+      <div style="border-left: 1px solid var(--color-divider); padding: 14px 12px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <span class="tag tag-accent">Todas · 4</span>
+          <span class="tag tag-neutral">ImobiAtende · 2</span>
+          <span class="tag tag-outline">Atenção · 1</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px">
+          <div style="padding: 10px; border-radius: 8px; background: var(--color-accent-900)">
+            <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Marcos T.</span><span style="font-size: 11px; color: color-mix(in srgb, var(--color-accent-100) 60%, transparent)">14:26</span></div>
+            <div style="font-size: 11.5px; color: color-mix(in srgb, var(--color-accent-100) 70%, transparent)">Apto 1Q — Nações · ImobiAtende</div>
+          </div>
+          <div style="padding: 10px; border-radius: 8px; background: color-mix(in srgb, var(--color-text) 4%, transparent)">
+            <div style="display: flex; justify-content: space-between; font-size: 13px"><span>João M.</span><span style="font-size: 11px; color: color-mix(in srgb, var(--color-text) 45%, transparent)">21:50</span></div>
+            <div style="font-size: 11.5px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">Apto 2 quartos — Centro · agendado</div>
+          </div>
+          <div style="padding: 10px; border-radius: 8px; background: color-mix(in srgb, var(--color-text) 4%, transparent)">
+            <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Ana P.</span><span style="font-size: 11px; color: color-mix(in srgb, var(--color-text) 45%, transparent)">13:58</span></div>
+            <div style="font-size: 11.5px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">Apto 1Q — Vila Nova · aguardando corretor</div>
+          </div>
+          <div style="padding: 10px; border-radius: 8px; background: color-mix(in srgb, var(--color-text) 4%, transparent)">
+            <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Carla S.</span><span style="font-size: 11px; color: color-mix(in srgb, var(--color-text) 45%, transparent)">13:41</span></div>
+            <div style="font-size: 11.5px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">Cobertura — Centro · ImobiAtende</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-left: 1px solid var(--color-divider); display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--color-divider)">
+          <span style="font-size: 13.5px; font-family: var(--font-heading)">Marcos T.</span>
+          <span style="font-size: 11px; color: var(--color-accent-400)">● on-line</span>
+          <button class="btn btn-primary" style="margin-left: auto; font-size: 12.5px">Assumir conversa</button>
+        </div>
+        <div style="padding: 16px; display: flex; flex-direction: column; gap: 9px; flex: 1">
+          <div style="align-self: flex-start; max-width: 74%; padding: 9px 12px; border-radius: 12px; font-size: 13px; line-height: 1.5; background: var(--color-neutral-900)">Gostaria de saber sobre este apartamento de 1 quarto no bairro Nações.</div>
+          <div style="align-self: flex-end; max-width: 74%; padding: 9px 12px; border-radius: 12px; font-size: 13px; line-height: 1.5; background: var(--color-accent-900); color: var(--color-accent-100)">Claro! É um apartamento de 1 quarto com 45 m², sacada, 1 vaga de garagem e mobília planejada na cozinha. Fica a duas quadras do parque, em prédio com portaria 24h.</div>
+          <div style="align-self: flex-start; padding: 9px 12px; border-radius: 12px; font-size: 13px; background: var(--color-neutral-900)">Qual valor da locação?</div>
+          <div style="align-self: flex-end; padding: 9px 12px; border-radius: 12px; font-size: 13px; background: var(--color-accent-900); color: var(--color-accent-100)">R$ 1.800,00 com adição de R$ 250,00 de condomínio.</div>
+          <div style="align-self: flex-start; padding: 9px 12px; border-radius: 12px; font-size: 13px; background: var(--color-neutral-900)">Gostei muito, posso visitar?</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; margin-top: 40px">
+      <div>
+        <div style="font-family: var(--font-heading); font-size: 16px; margin-bottom: 8px">Assumir a conversa</div>
+        <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 68%, transparent)">O corretor entra no chat com um clique e o bot sai de cena automaticamente. Sem cliente ouvindo duas vozes.</p>
+      </div>
+      <div>
+        <div style="font-family: var(--font-heading); font-size: 16px; margin-bottom: 8px">Gestão da carteira</div>
+        <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 68%, transparent)">Cadastre imóveis, atualize preço e disponibilidade, marque como vendido ou alugado. O assistente usa a informação nova na hora.</p>
+      </div>
+      <div>
+        <div style="font-family: var(--font-heading); font-size: 16px; margin-bottom: 8px">Descrição dos imóveis</div>
+        <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 68%, transparent)">Você define o que o assistente sabe sobre cada imóvel: características, condomínio, documentação, condições de negociação.</p>
+      </div>
+      <div>
+        <div style="font-family: var(--font-heading); font-size: 16px; margin-bottom: 8px">Fotos e mídia</div>
+        <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 68%, transparent)">Suba as fotos de cada imóvel e o assistente envia direto no WhatsApp do cliente, sem depender de ninguém.</p>
+      </div>
     </div>
   </section>
 
-  <!-- ============ FOOTER ============ -->
-  <footer style="background: #0E1B2C; padding: 40px 24px;">
-    <div style="max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <span style="width: 8px; height: 8px; border-radius: 50%; background: #2FB56A; display: inline-block;"></span>
-        <span style="font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700; color: #FFFFFF;">ImobiAtende</span>
+  <sc-if value="{{ mostrarPermissoes }}" hint-placeholder-val="{{ true }}">
+    <section style="max-width: 1180px; margin: 0 auto; padding: 0 32px 104px">
+      <div style="height: 1px; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent); margin-bottom: 56px"></div>
+      <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">Quem controla o quê</div>
+      <h2 style="font-size: 36px; max-width: 24ch; margin: 0 0 16px; letter-spacing: -0.025em">Três perfis de usuário, cada um com o acesso certo.</h2>
+      <p style="max-width: 62ch; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 44px; text-wrap: pretty">Numa imobiliária, várias pessoas mexem no mesmo sistema — e cada acesso errado é um risco: um preço alterado sem querer, um lead encaminhado à pessoa errada, dados financeiros expostos. O dono define quem pode configurar, quem pode atender e quem apenas recebe leads. Todo mundo trabalha, ninguém quebra nada.</p>
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: start">
+        <table class="table">
+          <thead>
+            <tr><th>Permissão</th><th style="text-align: center">Gerente</th><th style="text-align: center">Operador</th><th style="text-align: center">Atendente</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Gerenciar usuários</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td></tr>
+            <tr><td>Financeiro</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td></tr>
+            <tr><td>Editar instrução / trocar vertical</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td></tr>
+            <tr><td>Atender conversas (assumir/devolver)</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: var(--color-accent-300)">✓</td></tr>
+            <tr><td>Encaminhar leads</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td></tr>
+            <tr><td>Ser destino (recebe lead no WhatsApp)</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td><td style="text-align: center; color: var(--color-accent-300)">✓</td></tr>
+            <tr><td>Minha conta (nome/senha própria)</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: var(--color-accent-300)">✓</td></tr>
+          </tbody>
+        </table>
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div class="card elev-sm">
+            <div class="card-kicker">Gerente</div>
+            <p class="card-body">O dono ou gerente. Controla usuários, financeiro e as instruções do assistente.</p>
+          </div>
+          <div class="card elev-sm">
+            <div class="card-kicker">Operador</div>
+            <p class="card-body">A equipe de atendimento. Assume conversas e encaminha leads, sem acesso às configurações.</p>
+          </div>
+          <div class="card elev-sm">
+            <div class="card-kicker">Atendente</div>
+            <p class="card-body">O corretor na ponta. Recebe os leads qualificados direto no WhatsApp e atende conversas.</p>
+          </div>
+        </div>
       </div>
-      <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center;">
-        <span style="font-size: 13px; color: #8FA1B8;">Daniel Silverio Campetti Nieto</span>
-        <span style="font-size: 13px; color: #8FA1B8;">(47) 99246-5067</span>
-        <a href="https://www.linkedin.com/in/danielscnieto" target="_blank" style="font-size: 13px; color: #2FB56A; text-decoration: none;">linkedin.com/in/danielscnieto</a>
+    </section>
+  </sc-if>
+
+  <section id="demo" style="background: linear-gradient(180deg, color-mix(in srgb, var(--color-section) 85%, var(--color-bg)) 0%, var(--color-bg) 100%)">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 104px 32px 88px">
+      <h2 style="font-size: 46px; max-width: 22ch; margin: 0 0 20px; letter-spacing: -0.03em; line-height: 1.08">Pronto para nunca mais perder um cliente por falta de resposta?</h2>
+      <p style="font-size: 17px; max-width: 54ch; color: color-mix(in srgb, var(--color-text) 80%, transparent); margin: 0 0 36px">Agende uma demonstração gratuita de 10 minutos, na sua imobiliária ou por vídeo. O ImobiAtende foi desenvolvido para o dia a dia real de uma imobiliária.</p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 64px">
+        <a class="btn btn-primary" href="https://wa.me/5547992465067" style="padding: 12px 20px; font-size: 15px">Falar no WhatsApp — (47) 99246-5067</a>
+        <a class="btn btn-secondary" href="https://linkedin.com/in/danielscnieto" style="padding: 12px 20px; font-size: 15px">linkedin.com/in/danielscnieto</a>
+      </div>
+      <div style="height: 1px; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent); margin-bottom: 28px"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: baseline; font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">
+        <span style="font-family: var(--font-heading); font-size: 16px; color: var(--color-text)">Daniel Silverio Campetti Nieto</span>
+        <span>Engenheiro de Software</span>
+        <span style="margin-left: auto">ImobiAtende · Assistente de IA para imobiliárias</span>
       </div>
     </div>
-  </footer>
-
-  <!-- ============ BOTÃO FLUTUANTE WHATSAPP ============ -->
-  <a href="https://wa.me/5538997316735?text=Ol%C3%A1%2C%20estou%20interessado%20em%20conhecer%20os%20im%C3%B3veis%20da%20sua%20empresa" target="_blank" aria-label="Falar no WhatsApp" style="position: fixed; right: 20px; bottom: 20px; z-index: 100; width: 60px; height: 60px; border-radius: 50%; background: #1B8A4C; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(14,27,44,0.35); text-decoration: none;" style-hover="background: #15703D;">
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-  </a>
-
+  </section>
 </div>
+
 </x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;velocidade&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.5,&quot;max&quot;:2.5,&quot;step&quot;:0.25,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Conversa&quot;},&quot;autoPlay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Conversa&quot;},&quot;mostrarPermissoes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Seções&quot;}}">
+const CHAT1 = [
+  ["c", "Boa noite, vi um apartamento de 2 quartos no anúncio de vocês. Ainda está disponível?", "21:47"],
+  ["a", "Olá! Tudo bem? Me chamo Fernanda, sou assistente de vendas na Center Imóveis. Sim, temos duas unidades: um de 68 m² no Centro e um de 74 m² com sacada no bairro América. Qual faixa de preço você tem em mente?", "21:47"],
+  ["c", "Até uns 450 mil. Aceita financiamento?", "21:48"],
+  ["a", "O apartamento do Centro sai por R$ 429.000 e entra bem no seu orçamento. Aceita financiamento em todos os bancos, com entrada a partir de 20%. Posso agendar sua visita? Temos horário amanhã às 10h ou às 15h.", "21:48"],
+  ["c", "Amanhã às 15h está bom.", "21:50"],
+  ["a", "Agendado! Já passei seus dados para o Rafael, nosso corretor. Ele vai entrar em contato.", "21:50"]
+];
+
+const CHAT2 = [
+  ["c", "Oi, vocês têm apartamento com sacada no Centro?", "14:22"],
+  ["a", "Olá! Tudo bem? Me chamo Fernanda, sou assistente de vendas na Center Imóveis. Temos sim — um apartamento de 2 quartos, 74 m², com sacada gourmet, andar alto. R$ 465.000.", "14:22"],
+  ["c", "Tem foto?", "14:23"],
+  ["photos", "", "14:23"],
+  ["c", "Gostei. O condomínio tem área de lazer?", "14:25"],
+  ["a", "Tem piscina, academia e salão de festas. Condomínio de R$ 480. Posso te enviar a planta completa. Quer agendar uma visita?", "14:25"],
+  ["c", "Quero sim, sábado de manhã.", "14:26"],
+  ["a", "Perfeito. Sábado às 10h está reservado para você. Nosso corretor entrará em contato.", "14:26"]
+];
+
+class Component extends DCLogic {
+  state = { n1: 0, n2: 0, t1: false, t2: false };
+
+  componentDidMount() {
+    this.timers = [];
+    this.refs1 = null;
+    const auto = this.props.autoPlay ?? true;
+    if (!auto) { this.setState({ n1: CHAT1.length, n2: CHAT2.length }); return; }
+    this.observe();
+  }
+
+  componentWillUnmount() { (this.timers || []).forEach(clearTimeout); }
+
+  observe() {
+    if (!this.el2 || this.started2) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting && !this.started2) { this.started2 = true; this.run(2, CHAT2, 300); io.disconnect(); }
+      });
+    }, { threshold: 0.35 });
+    io.observe(this.el2);
+  }
+
+  componentDidUpdate() {
+    [this.el1, this.el2].forEach((el) => { if (el) el.scrollTop = el.scrollHeight; });
+    this.observe();
+  }
+
+  speed() { return this.props.velocidade ?? 1; }
+
+  run(which, msgs, delay) {
+    const nKey = "n" + which, tKey = "t" + which;
+    (this.timers || []).forEach((t) => { if (t.which === which) clearTimeout(t.id); });
+    this.setState({ [nKey]: 0, [tKey]: false });
+    let t = delay;
+    const s = 1 / this.speed();
+    const push = (fn, at) => {
+      const id = setTimeout(fn, at * s);
+      this.timers.push({ id, which });
+    };
+    msgs.forEach((m, i) => {
+      const isBot = m[0] !== "c";
+      if (isBot) {
+        push(() => this.setState({ [tKey]: true }), t);
+        t += 900;
+      }
+      push(() => this.setState((st) => ({ [nKey]: i + 1, [tKey]: false })), t);
+      t += m[0] === "c" ? 900 : 1500;
+    });
+  }
+
+  shape(m) {
+    const bot = m[0] !== "c";
+    return {
+      text: m[1], time: m[2],
+      align: bot ? "flex-end" : "flex-start",
+      bg: bot ? "var(--color-accent-900)" : "var(--color-neutral-900)",
+      fg: bot ? "var(--color-accent-100)" : "var(--color-text)",
+      isText: m[0] === "a" || m[0] === "c",
+      isPhotos: m[0] === "photos"
+    };
+  }
+
+  renderVals() {
+    return {
+      chat1: CHAT1.slice(0, this.state.n1).map((m) => this.shape(m)),
+      chat2: CHAT2.slice(0, this.state.n2).map((m) => this.shape(m)),
+      typing1: this.state.t1,
+      typing2: this.state.t2,
+      scroll1: (el) => { this.el1 = el; },
+      scroll2: (el) => { this.el2 = el; this.observe(); },
+      replay1: () => this.run(1, CHAT1, 200),
+      replay2: () => this.run(2, CHAT2, 200),
+      mostrarPermissoes: this.props.mostrarPermissoes ?? true
+    };
+  }
+}
+
+</script>
 </body>
 </html>
