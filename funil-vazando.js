@@ -5,8 +5,8 @@
 // autoria do animations-v3.jsx, que nao serve para producao: ele renderiza
 // uma barra de player, registra um keydown global onde a barra de espaco
 // chama preventDefault (quebraria o espaco-para-rolar na pagina inteira) e
-// guarda o tempo em localStorage. No lugar dele, um relogio proprio: toca
-// uma vez quando a secao entra em tela e para no quadro final.
+// guarda o tempo em localStorage. No lugar dele, um relogio proprio: roda em
+// loop enquanto a secao esta em tela e pausa quando ela sai.
 //
 // As quatro frases do funil vivem no index.html como texto real; aqui
 // ficaram so o funil, as particulas e o contador.
@@ -60,14 +60,13 @@
 
   var ITEM_T = [3.0, 4.8, 6.6, 8.4];
 
-  // Quadro de repouso: o mesmo que o autor escolheu para reduced-motion.
-  // Fica dentro da cena "Resultado" (11.5s..14.0s), antes do fade de saida.
+  // Duracao total, somando as cenas do OM_SCENES original. As duas ultimas
+  // marcas importam para o loop: "Resultado" segura o contador de 11.5s a
+  // 14.0s e "Saida" faz o fade de 14.0s a 14.6s, antes de reiniciar.
+  var TOTAL_T = 14.6, FADE_OUT_AT = 14.0, FADE_OUT_OVER = 0.6;
+  // Quadro estatico para quem pede reduced-motion — o mesmo que o autor
+  // escolheu. Fica dentro de "Resultado", com o contador ja cheio.
   var HOLD_T = 13.2;
-  // As particulas somem antes do repouso para o quadro final nao congelar
-  // pontos no meio da queda. A janela fecha antes de HOLD_T de proposito:
-  // com 12.4 + 0.8 o fade terminava exatamente em 13.2 e o arredondamento
-  // de ponto flutuante deixava um residuo de opacidade ~2e-16 no DOM.
-  var SETTLE_FROM = 12.2, SETTLE_OVER = 0.8;
 
   // ---- particulas: deterministicas, funcao pura de T ----
   var P_Y0 = 200, P_Y1 = 935;
@@ -104,8 +103,6 @@
 
   function Particles(props) {
     var T = props.T, density = props.density;
-    var settle = 1 - clamp((T - SETTLE_FROM) / SETTLE_OVER, 0, 1);
-    if (T >= HOLD_T || settle <= 0) return null;
     var nodes = [];
     for (var i = 0; i < PARTICLES.length; i++) {
       var p = PARTICLES[i];
@@ -135,7 +132,7 @@
         key: i,
         style: {
           position: 'absolute', left: 0, top: 0, width: s, height: s, borderRadius: 999,
-          background: col, opacity: op * settle,
+          background: col, opacity: op,
           boxShadow: '0 0 ' + (s * 1.8) + 'px ' + (s * 0.5) + 'px ' + col + '66',
           transform: 'translate3d(' + (x - s / 2) + 'px, ' + (y - s / 2) + 'px, 0)'
         }
@@ -222,8 +219,16 @@
     var cOp = MOTION.enter(0, 1, 11.5, 12.0)(T);
     var cSc = MOTION.pop(0.55, 1, 11.5, 12.3)(T);
 
+    // Emenda do loop: os brilhos de fundo nao tem entrada propria, entao sem
+    // um fade na virada eles piscariam ao voltar para T=0 com o funil ainda
+    // por desenhar. Sai em 14.0s..14.6s e entra de volta em 0s..0.6s.
+    var sceneOp = Math.min(
+      MOTION.enter(0, 1, 0, 0.6)(T),
+      1 - clamp((T - FADE_OUT_AT) / FADE_OUT_OVER, 0, 1)
+    );
+
     return h('div', {
-      style: { position: 'absolute', left: 0, top: 0, width: W, height: H }
+      style: { position: 'absolute', left: 0, top: 0, width: W, height: H, opacity: sceneOp }
     },
       h('div', {
         style: {
@@ -260,8 +265,8 @@
   }
 
   // ---- o relogio ----
-  // Toca uma vez quando a secao entra em tela e para em HOLD_T. Quem pede
-  // reduced-motion recebe o quadro de repouso direto, sem rAF.
+  // Roda em loop enquanto a secao esta em tela. Quem pede reduced-motion
+  // recebe o quadro estatico direto, sem rAF e sem particulas.
   window.FunilVazando = function FunilVazando(props) {
     var React = window.React;
     var boxRef = React.useRef(null);
@@ -293,38 +298,46 @@
       return function () { ro.disconnect(); };
     }, []);
 
-    // Dispara ao entrar em tela; roda uma vez ate HOLD_T e para.
+    // Loop enquanto a secao esta em tela. Fora dela o rAF para: um funil
+    // rodando para sempre no rodape gastaria CPU sem ninguem olhando.
     React.useEffect(function () {
       if (reduced) return;
       var el = boxRef.current;
       if (!el) return;
-      var raf = 0, t0 = 0, running = false;
+      var raf = 0, last = 0, acc = 0;
 
       var frame = function (now) {
-        if (!t0) t0 = now;
-        var t = (now - t0) / 1000;
-        if (t >= HOLD_T) { setT(HOLD_T); running = false; return; }
-        setT(t);
+        // O primeiro quadro depois de retomar so estabelece a base, senao a
+        // pausa entraria como um salto no tempo acumulado.
+        if (last) acc = (acc + (now - last) / 1000) % TOTAL_T;
+        last = now;
+        setT(acc);
         raf = requestAnimationFrame(frame);
       };
 
-      if (typeof IntersectionObserver !== 'function') {
-        running = true;
+      var start = function () {
+        if (raf) return;
+        last = 0;
         raf = requestAnimationFrame(frame);
-        return function () { cancelAnimationFrame(raf); };
+      };
+      var stop = function () {
+        if (!raf) return;
+        cancelAnimationFrame(raf);
+        raf = 0;
+      };
+
+      if (typeof IntersectionObserver !== 'function') {
+        start();
+        return stop;
       }
 
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (e.isIntersecting && !running) {
-            running = true;
-            raf = requestAnimationFrame(frame);
-            io.disconnect();
-          }
+          if (e.isIntersecting) start(); else stop();
         });
-      }, { threshold: 0.3 });
+      }, { threshold: 0.15 });
       io.observe(el);
-      return function () { io.disconnect(); cancelAnimationFrame(raf); };
+      return function () { io.disconnect(); stop(); };
     }, [reduced]);
 
     return h('div', {
