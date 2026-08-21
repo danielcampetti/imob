@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="_ds/nocturne-09543a8c-517d-45fa-b365-cea617932c68/styles.css">
 <script src="_ds/nocturne-09543a8c-517d-45fa-b365-cea617932c68/_ds_bundle.js"></script>
 <script src="./image-slot.js"></script>
+<script src="./funil-vazando.js"></script>
 <style>
   @keyframes bubbleIn { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
   @keyframes dotPulse { 0%,60%,100% { opacity: .25 } 30% { opacity: 1 } }
@@ -62,6 +63,14 @@
     h1 { font-size: 33px !important; }
     h2 { font-size: 25px !important; }
     table.table { font-size: 12px !important; }
+  }
+
+  /* ---- Funil vazando (secao "O problema") ---- */
+  .funil-grid { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 64px; align-items: center }
+  .funil-itens { display: flex; flex-direction: column; gap: 52px }
+  @media (max-width: 900px) {
+    .funil-grid { grid-template-columns: 1fr !important; gap: 40px !important }
+    .funil-itens { gap: 22px !important }
   }
 
   /* ---- Calculadora de leads perdidos ---- */
@@ -146,22 +155,25 @@
     <div style="height: 1px; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent); margin-bottom: 56px"></div>
     <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">O problema</div>
     <h2 style="font-size: 36px; max-width: 22ch; margin: 0 0 48px; letter-spacing: -0.025em">Todo lead sem resposta é uma venda da concorrência.</h2>
-    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px">
-      <div style="border-top: 1px solid var(--color-divider); padding-top: 16px">
-        <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); margin-bottom: 10px">01</div>
-        <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">Leads que chegam à noite ou no fim de semana ficam sem resposta.</p>
-      </div>
-      <div style="border-top: 1px solid var(--color-divider); padding-top: 16px">
-        <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); margin-bottom: 10px">02</div>
-        <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">Corretor perde horas respondendo as mesmas perguntas básicas.</p>
-      </div>
-      <div style="border-top: 1px solid var(--color-divider); padding-top: 16px">
-        <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); margin-bottom: 10px">03</div>
-        <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">Curiosos misturados com compradores reais na mesma fila.</p>
-      </div>
-      <div style="border-top: 1px solid var(--color-divider); padding-top: 16px">
-        <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); margin-bottom: 10px">04</div>
-        <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">Demora no contato faz o cliente fechar com a concorrência.</p>
+    <div class="funil-grid">
+      <x-import component-from-global-scope="FunilVazando" show-counter="{{ funilContador }}" particle-density="{{ funilDensidade }}" hint-size="100%,100%"></x-import>
+      <div class="funil-itens">
+        <div style="display: flex; gap: 20px; align-items: baseline; border-top: 1px solid var(--color-divider); padding-top: 16px">
+          <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); flex: none; width: 22px">01</div>
+          <p style="font-size: 15.5px; line-height: 1.55; margin: 0; text-wrap: pretty">Leads que chegam à noite ou no fim de semana ficam sem resposta.</p>
+        </div>
+        <div style="display: flex; gap: 20px; align-items: baseline; border-top: 1px solid var(--color-divider); padding-top: 16px">
+          <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); flex: none; width: 22px">02</div>
+          <p style="font-size: 15.5px; line-height: 1.55; margin: 0; text-wrap: pretty">Corretor perde horas respondendo as mesmas perguntas básicas.</p>
+        </div>
+        <div style="display: flex; gap: 20px; align-items: baseline; border-top: 1px solid var(--color-divider); padding-top: 16px">
+          <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); flex: none; width: 22px">03</div>
+          <p style="font-size: 15.5px; line-height: 1.55; margin: 0; text-wrap: pretty">Curiosos misturados com compradores reais na mesma fila.</p>
+        </div>
+        <div style="display: flex; gap: 20px; align-items: baseline; border-top: 1px solid var(--color-divider); padding-top: 16px">
+          <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); flex: none; width: 22px">04</div>
+          <p style="font-size: 15.5px; line-height: 1.55; margin: 0; text-wrap: pretty">Demora no contato faz o cliente fechar com a concorrência.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -575,7 +587,7 @@
 </div>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;velocidade&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.5,&quot;max&quot;:2.5,&quot;step&quot;:0.25,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Conversa&quot;},&quot;autoPlay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Conversa&quot;},&quot;mostrarPermissoes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Seções&quot;},&quot;clientesIniciais&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1000,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:10000,&quot;section&quot;:&quot;Calculadora&quot;},&quot;perdidosIniciais&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:10,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;conversaoIniciais&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;comissaoCorretorInicial&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:3,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;comissaoImobiliariaInicial&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:3,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;valorImovelInicial&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1000000,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:10000000,&quot;step&quot;:10000,&quot;section&quot;:&quot;Calculadora&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;velocidade&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.5,&quot;max&quot;:2.5,&quot;step&quot;:0.25,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Conversa&quot;},&quot;autoPlay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Conversa&quot;},&quot;mostrarPermissoes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Seções&quot;},&quot;clientesIniciais&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1000,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:10000,&quot;section&quot;:&quot;Calculadora&quot;},&quot;perdidosIniciais&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:10,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;conversaoIniciais&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;comissaoCorretorInicial&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:3,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;comissaoImobiliariaInicial&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:3,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;valorImovelInicial&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1000000,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:10000000,&quot;step&quot;:10000,&quot;section&quot;:&quot;Calculadora&quot;},&quot;funilContador&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Funil&quot;},&quot;funilDensidade&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.3,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Funil&quot;}}">
 const CHAT1 = [
   ["c", "Boa noite, vi um apartamento de 2 quartos no anúncio de vocês. Ainda está disponível?", "21:47"],
   ["a", "Olá! Tudo bem? Me chamo Fernanda, sou assistente de vendas na Center Imóveis. Sim, temos duas unidades: um de 68 m² no Centro e um de 74 m² com sacada no bairro América. Qual faixa de preço você tem em mente?", "21:47"],
@@ -753,6 +765,8 @@ class Component extends DCLogic {
       replay1: () => this.run(1, CHAT1, 200),
       replay2: () => this.run(2, CHAT2, 200),
       mostrarPermissoes: this.props.mostrarPermissoes ?? true,
+      funilContador: this.props.funilContador ?? true,
+      funilDensidade: this.props.funilDensidade ?? 1,
       ...this.calcVals()
     };
   }
