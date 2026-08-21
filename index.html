@@ -27,6 +27,7 @@
 <style>
   @keyframes bubbleIn { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
   @keyframes dotPulse { 0%,60%,100% { opacity: .25 } 30% { opacity: 1 } }
+  :root { --color-loss: #e6828e; }
   html { scroll-behavior: smooth; }
   body { margin: 0; }
   a:hover { color: var(--color-accent-300); }
@@ -61,6 +62,33 @@
     h1 { font-size: 33px !important; }
     h2 { font-size: 25px !important; }
     table.table { font-size: 12px !important; }
+  }
+
+  /* ---- Calculadora de leads perdidos ---- */
+  .calc-grid { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 56px; align-items: start }
+  .calc-loss { color: var(--color-loss); font-variant-numeric: tabular-nums }
+  .calc-num { -moz-appearance: textfield }
+  .calc-num::-webkit-outer-spin-button,
+  .calc-num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0 }
+  .calc-range {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 16px; display: block; background: transparent; cursor: pointer;
+  }
+  .calc-range::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: var(--color-divider) }
+  .calc-range::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5.5px;
+    border: none; border-radius: 50%; background: var(--color-accent-400);
+  }
+  .calc-range::-moz-range-track { height: 3px; border-radius: 2px; background: var(--color-divider) }
+  .calc-range::-moz-range-thumb { width: 14px; height: 14px; border: none; border-radius: 50%; background: var(--color-accent-400) }
+  .calc-range:focus-visible { outline: none }
+  .calc-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 40%, transparent) }
+  .calc-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 40%, transparent) }
+  @media (max-width: 980px) {
+    .calc-grid { grid-template-columns: 1fr !important; gap: 44px !important }
+  }
+  @media (max-width: 560px) {
+    .calc-out { grid-template-columns: 1fr !important }
   }
 </style>
 </helmet>
@@ -193,6 +221,90 @@
           <p class="card-body" style="font-size: 13.5px">Preço, metragem e disponibilidade direto do seu sistema.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="calculadora" style="max-width: 1180px; margin: 0 auto; padding: 96px 32px">
+    <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">A conta</div>
+    <h2 style="font-size: 36px; max-width: 24ch; margin: 0 0 12px; letter-spacing: -0.025em">Quanto a sua imobiliária perde por mês em leads sem resposta.</h2>
+    <p style="max-width: 52ch; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 48px">Coloque os seus números. A conta é refeita a cada ajuste e soma a comissão do corretor à da imobiliária.</p>
+
+    <div class="calc-grid">
+
+      <div>
+        <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 26px">Seus números</div>
+        <div style="display: flex; flex-direction: column; gap: 26px">
+
+          <label style="display: block">
+            <span style="display: block; font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 8px">Clientes que chamam por mês</span>
+            <input class="input calc-num" type="number" min="0" step="1" value="{{ clientes }}" onChange="{{ onClientes }}" style="max-width: 300px; min-height: 46px; padding: 10px 14px; font-family: var(--font-heading); font-size: 17px; font-variant-numeric: tabular-nums" />
+          </label>
+
+          <label style="display: block">
+            <span style="display: block; font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 8px">Valor do imóvel (ticket médio)</span>
+            <div style="position: relative; max-width: 300px">
+              <span style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; color: color-mix(in srgb, var(--color-text) 50%, transparent); pointer-events: none">R$</span>
+              <input class="input" type="text" inputMode="numeric" value="{{ imovelTexto }}" onChange="{{ onImovel }}" style="min-height: 46px; padding: 10px 14px 10px 42px; font-family: var(--font-heading); font-size: 17px; font-variant-numeric: tabular-nums" />
+            </div>
+          </label>
+
+          <div style="height: 1px; background: var(--color-divider); margin: 2px 0"></div>
+
+          <sc-for list="{{ percentuais }}" as="p" hint-placeholder-count="4">
+            <div>
+              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px">
+                <span style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); text-wrap: pretty">{{ p.label }}</span>
+                <div style="display: flex; align-items: baseline; gap: 4px; flex: none">
+                  <input class="input calc-num" type="number" min="0" max="100" step="0.1" value="{{ p.value }}" onChange="{{ p.onChange }}" aria-label="{{ p.label }}" style="width: 76px; min-height: 32px; padding: 4px 8px; text-align: right; font-family: var(--font-heading); font-size: 15px; font-variant-numeric: tabular-nums" />
+                  <span style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 50%, transparent)">%</span>
+                </div>
+              </div>
+              <input class="calc-range" type="range" min="0" max="100" step="0.1" value="{{ p.value }}" onChange="{{ p.onChange }}" tabindex="-1" aria-hidden="true" />
+            </div>
+          </sc-for>
+
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 26px">O que isso significa por mês</div>
+
+        <div class="calc-out" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--color-divider); border-radius: var(--radius-md); overflow: hidden">
+          <div style="background: var(--color-surface); padding: 20px">
+            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Leads perdidos</div>
+            <div style="font-family: var(--font-heading); font-size: 26px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{ leadsPerdidos }}</div>
+          </div>
+          <div style="background: var(--color-surface); padding: 20px">
+            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Vendas perdidas</div>
+            <div style="font-family: var(--font-heading); font-size: 26px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{ vendasPerdidas }}</div>
+          </div>
+          <div style="background: var(--color-surface); padding: 20px">
+            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Comissão do corretor</div>
+            <div class="calc-loss" style="font-family: var(--font-heading); font-size: 21px; letter-spacing: -0.02em">{{ comissaoCorretor }}</div>
+          </div>
+          <div style="background: var(--color-surface); padding: 20px">
+            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Comissão da imobiliária</div>
+            <div class="calc-loss" style="font-family: var(--font-heading); font-size: 21px; letter-spacing: -0.02em">{{ comissaoImobiliaria }}</div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 24px 2px; border-bottom: 1px solid var(--color-divider)">
+          <div style="font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 70%, transparent)">Prejuízo no mês</div>
+          <div class="calc-loss" style="font-family: var(--font-heading); font-size: 27px; letter-spacing: -0.025em; white-space: nowrap">{{ prejuizoMes }}</div>
+        </div>
+
+        <div style="margin-top: 26px; background: var(--color-surface); border-radius: var(--radius-md); overflow: hidden">
+          <div style="height: 3px; background: var(--color-accent-500)"></div>
+          <div style="padding: 30px 28px 32px">
+            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 6px">Prejuízo projetado</div>
+            <div style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">em 12 meses</div>
+            <div class="calc-loss" style="margin-top: 18px; font-family: var(--font-heading); font-size: clamp(30px, 4.4vw, 44px); line-height: 1.06; letter-spacing: -0.035em">{{ prejuizoAno }}</div>
+            <div style="height: 1px; background: var(--color-divider); margin: 26px 0 18px"></div>
+            <p style="margin: 0; font-size: 13.5px; line-height: 1.55; color: color-mix(in srgb, var(--color-text) 65%, transparent); text-wrap: pretty">{{ resumo }}</p>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -463,7 +575,7 @@
 </div>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;velocidade&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.5,&quot;max&quot;:2.5,&quot;step&quot;:0.25,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Conversa&quot;},&quot;autoPlay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Conversa&quot;},&quot;mostrarPermissoes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Seções&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;velocidade&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.5,&quot;max&quot;:2.5,&quot;step&quot;:0.25,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Conversa&quot;},&quot;autoPlay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Conversa&quot;},&quot;mostrarPermissoes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Seções&quot;},&quot;clientesIniciais&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1000,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:10000,&quot;section&quot;:&quot;Calculadora&quot;},&quot;perdidosIniciais&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:10,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;conversaoIniciais&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;comissaoCorretorInicial&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:3,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;comissaoImobiliariaInicial&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:3,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;valorImovelInicial&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1000000,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:10000000,&quot;step&quot;:10000,&quot;section&quot;:&quot;Calculadora&quot;}}">
 const CHAT1 = [
   ["c", "Boa noite, vi um apartamento de 2 quartos no anúncio de vocês. Ainda está disponível?", "21:47"],
   ["a", "Olá! Tudo bem? Me chamo Fernanda, sou assistente de vendas na Center Imóveis. Sim, temos duas unidades: um de 68 m² no Centro e um de 74 m² com sacada no bairro América. Qual faixa de preço você tem em mente?", "21:47"],
@@ -485,7 +597,16 @@ const CHAT2 = [
 ];
 
 class Component extends DCLogic {
-  state = { n1: 0, n2: 0, t1: false, t2: false };
+  state = {
+    n1: 0, n2: 0, t1: false, t2: false,
+    clientes: this.props.clientesIniciais ?? 1000,
+    perdidos: this.props.perdidosIniciais ?? 10,
+    conversao: this.props.conversaoIniciais ?? 1,
+    comCorretor: this.props.comissaoCorretorInicial ?? 3,
+    comImobiliaria: this.props.comissaoImobiliariaInicial ?? 3,
+    imovel: this.props.valorImovelInicial ?? 1000000,
+    imovelTexto: new Intl.NumberFormat("pt-BR").format(Math.round(this.props.valorImovelInicial ?? 1000000))
+  };
 
   componentDidMount() {
     this.timers = [];
@@ -547,6 +668,80 @@ class Component extends DCLogic {
     };
   }
 
+  /* ---- calculadora de leads perdidos ---- */
+
+  fmtInt(n) {
+    return new Intl.NumberFormat("pt-BR").format(Math.round(n || 0));
+  }
+
+  brl(n) {
+    return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      .format(Number.isFinite(n) ? n : 0);
+  }
+
+  num(v) {
+    const n = parseFloat(String(v).replace(",", "."));
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  pct(v) { return Math.min(100, Math.max(0, this.num(v))); }
+
+  setPct(key) {
+    return (e) => {
+      const raw = e.target.value;
+      this.setState({ [key]: raw === "" ? "" : this.pct(raw) });
+    };
+  }
+
+  calcVals() {
+    const s = this.state;
+    const clientes = Math.max(0, this.num(s.clientes));
+    const imovel = Math.max(0, this.num(s.imovel));
+    const leads = clientes * (this.pct(s.perdidos) / 100);
+    const vendas = leads * (this.pct(s.conversao) / 100);
+    const valCorretor = imovel * (this.pct(s.comCorretor) / 100) * vendas;
+    const valImobiliaria = imovel * (this.pct(s.comImobiliaria) / 100) * vendas;
+    const mes = valCorretor + valImobiliaria;
+    const dec = (n) => new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 }).format(n);
+    const r1 = (n) => Math.round(n * 10) / 10;
+    // Concordancia: abaixo de 1 o numero arredondado viraria "0 vendas".
+    const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    const frase = (n, subst, verbo) => {
+      if (r1(n) < 1) return "menos de " + (subst === "venda" ? "uma" : "um") + " " + subst + " " + verbo;
+      if (r1(n) === 1) return "1 " + subst + " " + verbo;
+      return dec(n) + " " + subst + "s " + verbo + "m";
+    };
+
+    return {
+      clientes: s.clientes,
+      imovelTexto: s.imovelTexto,
+      leadsPerdidos: dec(leads),
+      vendasPerdidas: dec(vendas),
+      comissaoCorretor: this.brl(valCorretor),
+      comissaoImobiliaria: this.brl(valImobiliaria),
+      prejuizoMes: this.brl(mes),
+      prejuizoAno: this.brl(mes * 12),
+      resumo: vendas > 0
+        ? cap(frase(vendas, "venda", "que não acontece") + " por mês, a partir de " + frase(leads, "lead", "que fica") + " sem atendimento.")
+        : "Preencha os seus números para ver o impacto.",
+      percentuais: [
+        { label: "Clientes perdidos por falta de atendimento", value: s.perdidos, onChange: this.setPct("perdidos") },
+        { label: "Clientes atendidos que fecham negócio", value: s.conversao, onChange: this.setPct("conversao") },
+        { label: "Comissão do corretor (sobre o imóvel)", value: s.comCorretor, onChange: this.setPct("comCorretor") },
+        { label: "Comissão da imobiliária (sobre o imóvel)", value: s.comImobiliaria, onChange: this.setPct("comImobiliaria") }
+      ],
+      onClientes: (e) => {
+        const raw = e.target.value;
+        this.setState({ clientes: raw === "" ? "" : Math.max(0, Math.round(this.num(raw))) });
+      },
+      onImovel: (e) => {
+        const digits = e.target.value.replace(/\D/g, "");
+        const v = digits === "" ? 0 : parseInt(digits, 10);
+        this.setState({ imovel: v, imovelTexto: digits === "" ? "" : this.fmtInt(v) });
+      }
+    };
+  }
+
   renderVals() {
     return {
       chat1: CHAT1.slice(0, this.state.n1).map((m) => this.shape(m)),
@@ -557,7 +752,8 @@ class Component extends DCLogic {
       scroll2: (el) => { this.el2 = el; this.observe(); },
       replay1: () => this.run(1, CHAT1, 200),
       replay2: () => this.run(2, CHAT2, 200),
-      mostrarPermissoes: this.props.mostrarPermissoes ?? true
+      mostrarPermissoes: this.props.mostrarPermissoes ?? true,
+      ...this.calcVals()
     };
   }
 }
