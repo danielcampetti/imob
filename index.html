@@ -229,6 +229,40 @@
   @media (prefers-reduced-motion: reduce) {
     .cf.is-live *, .cf.is-live .cf-line::after { animation: none !important }
   }
+
+  /* ---- Secao de preco ----
+     Portada de "Seção de preço/Preco ImobiAtende.dc.html". O artboard mede o
+     preco em cqw dentro do proprio cartao; aqui ele mede em vw junto com o
+     resto da pagina, e a escala tipografica volta para a da landing (kicker
+     + h2 de 36px) em vez da caixa alta do artboard. */
+  /* a secao comeca com o filete, sem respiro proprio no topo, entao o salto
+     do menu precisa de folga para o kicker nao parar debaixo do cabecalho */
+  #preco { scroll-margin-top: 24px }
+  .preco-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr); gap: 56px; align-items: start }
+  .preco-valor { font-size: clamp(52px, 7.4vw, 88px) }
+  .preco-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px }
+  .preco-lista li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; align-items: start; font-size: 15px; line-height: 1.55; color: color-mix(in srgb, var(--color-text) 82%, transparent); text-wrap: pretty }
+  .preco-lista li::before { content: "✓"; font-size: 14px; line-height: 1.55; color: var(--color-accent-300) }
+  .preco-faixa {
+    margin-top: 64px; padding: 44px 40px; border-radius: var(--radius-lg);
+    background: linear-gradient(120deg, var(--color-section) 0%, var(--color-section-glow) 100%);
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px;
+  }
+  /* subgrid: quando um titulo quebra em duas linhas ("Atendimento
+     instantaneo"), as descricoes das tres colunas continuam na mesma linha.
+     Sem suporte a subgrid, cada coluna volta a empilhar por conta propria. */
+  .preco-faixa > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 8px; align-content: start }
+  .preco-faixa-num { font-family: var(--font-heading); font-weight: 500; font-size: 25px; letter-spacing: -0.02em; text-wrap: balance }
+  .preco-faixa-txt { margin: 0; font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 70%, transparent); text-wrap: pretty }
+  @media (max-width: 980px) {
+    .preco-grid { grid-template-columns: 1fr !important; gap: 40px !important }
+  }
+  @media (max-width: 900px) {
+    .preco-faixa { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 32px !important }
+  }
+  @media (max-width: 620px) {
+    .preco-faixa { grid-template-columns: 1fr !important; gap: 26px !important; padding: 32px 26px !important; margin-top: 48px !important }
+  }
 </style>
 </helmet>
 
@@ -245,6 +279,7 @@
         <a href="#funciona" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">Como funciona</a>
         <a href="#conversa" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">A conversa</a>
         <a href="#painel" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">Painel</a>
+        <a href="#preco" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">Preço</a>
         <a class="btn btn-primary" href="https://wa.me/5547992465067?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20ImobiAtende" target="_blank" rel="noopener">Agendar demonstração</a>
       </div>
     </div>
@@ -689,6 +724,56 @@
       </div>
     </section>
   </sc-if>
+
+  <section id="preco" style="max-width: 1180px; margin: 0 auto; padding: 0 32px 104px">
+    <div style="height: 1px; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent); margin-bottom: 56px"></div>
+    <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">Preço</div>
+    <h2 style="font-size: 36px; max-width: 24ch; margin: 0 0 16px; letter-spacing: -0.025em">Solução de vendas</h2>
+    <p style="max-width: 62ch; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 44px; text-wrap: pretty">Um time de atendimento por R$ 100 por dia.</p>
+
+    <div class="preco-grid">
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <div style="position: relative; overflow: hidden; border-radius: var(--radius-lg); padding: 40px; background: linear-gradient(160deg, var(--color-surface) 0%, var(--color-neutral-900) 100%); box-shadow: var(--shadow-md)">
+          <div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 56px; height: 2px; border-radius: 2px; background: var(--color-accent)"></div>
+          <p class="preco-valor" style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-family: var(--font-heading); font-weight: 500; line-height: 0.92; letter-spacing: -0.035em; color: var(--color-neutral-100)">
+            <span style="font-size: 0.34em; letter-spacing: -0.01em; color: var(--color-neutral-300)">R$</span>
+            <span>3.000</span>
+            <span style="font-size: 0.26em; letter-spacing: 0; color: var(--color-neutral-400)">/mês</span>
+          </p>
+          <p style="margin: 28px 0 0; max-width: 30ch; font-size: 15px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 72%, transparent)">Atendimento inteligente, 24 horas por dia, 7 dias por semana.</p>
+        </div>
+        <p style="margin: 0; padding: 22px 26px; border-left: 2px solid var(--color-accent-700); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: color-mix(in srgb, var(--color-accent-900) 55%, transparent); font-size: 14.5px; line-height: 1.6; text-wrap: pretty; color: color-mix(in srgb, var(--color-text) 78%, transparent)">No alto padrão, a solução custa uma fração de uma única comissão.</p>
+      </div>
+
+      <div>
+        <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 52%, transparent); margin-bottom: 24px">O que está incluso</div>
+        <ul class="preco-lista">
+          <li>Consulta no seu catálogo</li>
+          <li>Nunca oferece imóvel já vendido ou alugado</li>
+          <li>Separa curioso de comprador antes de chegar no corretor</li>
+          <li>Entrega o lead qualificado direto no WhatsApp do corretor</li>
+          <li>O corretor recebe nome, telefone e resumo do atendimento</li>
+          <li>Painel de controle completo</li>
+          <li>Implementação e treinamentos de corretores inclusos</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="preco-faixa">
+      <div>
+        <div class="preco-faixa-num">24 horas</div>
+        <p class="preco-faixa-txt">Solução de vendas ininterrupta</p>
+      </div>
+      <div>
+        <div class="preco-faixa-num">Todos os dias</div>
+        <p class="preco-faixa-txt">Sábado, domingo e feriado incluídos</p>
+      </div>
+      <div>
+        <div class="preco-faixa-num">Atendimento instantâneo</div>
+        <p class="preco-faixa-txt">Múltiplas conversas no mesmo dia, mesmo preço, sem taxa extra.</p>
+      </div>
+    </div>
+  </section>
 
   <section id="demo" style="background: linear-gradient(180deg, color-mix(in srgb, var(--color-section) 85%, var(--color-bg)) 0%, var(--color-bg) 100%)">
     <div style="max-width: 1180px; margin: 0 auto; padding: 104px 32px 88px">
