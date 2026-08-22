@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ImobiAtende — Assistente de IA no WhatsApp para imobiliárias</title>
+<meta name="description" content="Sua imobiliária responde em segundos, 24 horas por dia. O ImobiAtende atende, qualifica e agenda visitas no WhatsApp, conectado à sua carteira real de imóveis.">
+<meta name="theme-color" content="#161826">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ImobiAtende — Assistente de IA no WhatsApp para imobiliárias">
+<meta property="og:description" content="Atendimento automático e qualificação de clientes no WhatsApp da sua imobiliária — 24 horas por dia.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://danielcampetti.github.io/imob/versao2/">
+<meta property="og:image" content="https://danielcampetti.github.io/imob/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161826'/%3E%3Cpath d='M16 7c-5 0-9 3.4-9 7.7 0 2.5 1.4 4.7 3.5 6.1v3.4l3.3-1.8c.7.1 1.4.2 2.2.2 5 0 9-3.4 9-7.9S21 7 16 7z' fill='%23b5abfc'/%3E%3C/svg%3E">
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../_ds/nocturne-09543a8c-517d-45fa-b365-cea617932c68/styles.css">
+<script src="../_ds/nocturne-09543a8c-517d-45fa-b365-cea617932c68/_ds_bundle.js"></script>
+<script src="../image-slot.js"></script>
+<script src="../funil-vazando.js"></script>
+<script src="../como-funciona.js"></script>
+<style>
+  @keyframes bubbleIn { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+  @keyframes dotPulse { 0%,60%,100% { opacity: .25 } 30% { opacity: 1 } }
+  :root { --color-loss: #e6828e; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; }
+  a:hover { color: var(--color-accent-300); }
+  ::-webkit-scrollbar { width: 8px; height: 8px }
+  ::-webkit-scrollbar-thumb { background: var(--color-neutral-800); border-radius: 8px }
+
+  /* ---- Responsivo: o layout base e as grades sao definidas em estilo inline,
+         por isso os ajustes de mobile precisam de !important ---- */
+  @media (max-width: 980px) {
+    [style*="max-width: 1180px"] { padding-left: 22px !important; padding-right: 22px !important; }
+    [style*="minmax(420px,"] { grid-template-columns: 1fr !important; }
+    [style*="grid-template-columns: 400px"] { grid-template-columns: 1fr !important; gap: 36px !important; }
+    [style*="1fr) 420px"] { grid-template-columns: 1fr !important; gap: 36px !important; }
+    [style*="1fr) 320px"] { grid-template-columns: 1fr !important; gap: 32px !important; }
+    [style*="168px 264px"] { grid-template-columns: 1fr !important; }
+    [style*="grid-template-columns: repeat(3,"],
+    [style*="grid-template-columns: repeat(4,"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    h1 { font-size: 40px !important; }
+    h2 { font-size: 30px !important; }
+  }
+  @media (max-width: 480px) {
+    [style*="align-items: baseline; gap: 8px"] > span:last-child { display: none !important; }
+  }
+  @media (max-width: 900px) {
+    [style*="align-items: center; gap: 22px"] > a:not(.btn) { display: none !important; }
+  }
+  @media (max-width: 620px) {
+    [style*="max-width: 1180px"] { padding-left: 18px !important; padding-right: 18px !important; }
+    [style*="grid-template-columns: repeat(3,"],
+    [style*="grid-template-columns: repeat(4,"] { grid-template-columns: 1fr !important; gap: 20px !important; }
+    [style*="display: flex; gap: 10px"] { flex-wrap: wrap !important; }
+    h1 { font-size: 33px !important; }
+    h2 { font-size: 25px !important; }
+    table.table { font-size: 12px !important; }
+  }
+
+  /* ---- Funil vazando (secao "O problema") ---- */
+  .funil-grid { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 64px; align-items: center }
+  .funil-itens { display: flex; flex-direction: column; gap: 52px }
+  @media (max-width: 900px) {
+    .funil-grid { grid-template-columns: 1fr !important; gap: 40px !important }
+    .funil-itens { gap: 22px !important }
+  }
+
+  /* ---- Calculadora de leads perdidos ---- */
+  .calc-grid { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 56px; align-items: start }
+  .calc-loss { color: var(--color-loss); font-variant-numeric: tabular-nums }
+  .calc-num { -moz-appearance: textfield }
+  .calc-num::-webkit-outer-spin-button,
+  .calc-num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0 }
+  .calc-range {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 16px; display: block; background: transparent; cursor: pointer;
+  }
+  .calc-range::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: var(--color-divider) }
+  .calc-range::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5.5px;
+    border: none; border-radius: 50%; background: var(--color-accent-400);
+  }
+  .calc-range::-moz-range-track { height: 3px; border-radius: 2px; background: var(--color-divider) }
+  .calc-range::-moz-range-thumb { width: 14px; height: 14px; border: none; border-radius: 50%; background: var(--color-accent-400) }
+  .calc-range:focus-visible { outline: none }
+  .calc-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 40%, transparent) }
+  .calc-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 40%, transparent) }
+  @media (max-width: 980px) {
+    .calc-grid { grid-template-columns: 1fr !important; gap: 44px !important }
+  }
+  @media (max-width: 560px) {
+    .calc-out { grid-template-columns: 1fr !important }
+  }
+
+  /* ---- Como funciona: a linha do tempo animada ----
+     Portado de "Como Funciona/Como Funciona - ImobiAtende.dc.html". No
+     artboard a cena inteira mora num palco fixo de 1920x1080 que e reduzido
+     por escala — o que, na largura de um celular, deixaria o texto das
+     etapas com ~4px. Aqui a mesma coreografia roda sobre o texto real da
+     pagina, em grade fluida. Os tempos continuam sendo as mesmas fracoes da
+     duracao total (--cf-L) usadas no artboard, entao mexer em --cf-L acelera
+     ou desacelera a cena inteira sem tirar nada do lugar. */
+  .cf {
+    --cf-L: 18s;
+    --cf-gap: 26px;
+    --cf-ac: var(--color-accent-400);
+    --cf-edge: color-mix(in srgb, var(--color-accent-200) 22%, transparent);
+    --cf-halo: 0 0 0 5px color-mix(in srgb, var(--color-accent) 14%, transparent), 0 0 16px color-mix(in srgb, var(--color-accent) 50%, transparent);
+    --cf-pulse: 0 0 24px color-mix(in srgb, var(--color-accent) 26%, transparent);
+    --cf-fim: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
+  .cf-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cf-gap) }
+  .cf-step { display: flex; flex-direction: column }
+
+  /* A conversa que corre acima da trilha. A bolha fica no fluxo, alinhada
+     embaixo, para a caixa ter altura propria quando a grade vira uma coluna
+     so; o "digitando" e que e absoluto, sobreposto a ela. */
+  .cf-chat { position: relative; display: flex; align-items: flex-end; min-height: 112px }
+  .cf-bubble, .cf-typing {
+    padding: 10px 13px; border-radius: 12px 12px 12px 4px;
+    box-shadow: 0 8px 22px rgba(8, 6, 24, 0.42);
+  }
+  .cf-bubble { width: fit-content; max-width: 100%; font-size: 13.2px; line-height: 1.45; text-wrap: pretty }
+  .cf-typing { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 5px; padding: 13px; opacity: 0 }
+  .cf-typing span { width: 6px; height: 6px; border-radius: 50%; background: currentColor }
+  .cf-typing span:nth-child(2) { opacity: 0.7 }
+  .cf-typing span:nth-child(3) { opacity: 0.45 }
+  .cf-cliente { background: #2d4a42; border: 1px solid #3e5f55; color: var(--color-neutral-200) }
+  .cf-bot { background: #2a2660; border: 1px solid var(--color-accent-700); color: var(--color-accent-100) }
+
+  /* A trilha: o ponto da etapa e o trecho de linha ate o ponto seguinte. A
+     margem negativa faz o trecho atravessar o vao da grade, para a linha
+     chegar inteira no proximo ponto em vez de parar na borda da coluna. */
+  .cf-rail { display: flex; align-items: center; height: 12px; margin: 20px 0 18px }
+  .cf-dot {
+    position: relative; flex: none; width: 11px; height: 11px; border-radius: 50%;
+    border: 2px solid var(--cf-ac); background: var(--cf-ac); box-shadow: var(--cf-halo);
+  }
+  .cf-ring { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--color-accent-300); opacity: 0 }
+  .cf-line {
+    position: relative; flex: 1; height: 2px; border-radius: 2px; margin-left: 7px;
+    margin-right: calc(-1 * var(--cf-gap)); background: var(--cf-edge); transform-origin: left center;
+  }
+  .cf-step:last-child .cf-line { margin-right: 0 }
+  .cf-line::after {
+    content: ""; position: absolute; inset: -5px 0; border-radius: 6px; opacity: 0; filter: blur(1.5px);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent-200) 60%, transparent), transparent);
+    background-size: 42% 100%; background-repeat: no-repeat; background-position: -60% 0;
+  }
+
+  .cf-label { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 8px }
+  .cf-text { font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty }
+
+  .cf-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cf-gap); margin-top: 72px }
+  .cf-card { background: color-mix(in srgb, var(--color-bg) 55%, transparent); padding: 18px; border: 1px solid var(--cf-edge) }
+  .cf-card-fim { border-color: var(--cf-fim); box-shadow: 0 0 26px color-mix(in srgb, var(--color-accent) 16%, transparent) }
+
+  /* Os tempos do artboard, etapa por etapa, como fracao de --cf-L. */
+  .cf-step:nth-child(1), .cf-cards > :nth-child(1) { --cf-t-ponto: 0.11111; --cf-t-digita: 0.11111; --cf-t-bolha: 0.15833; --cf-t-linha: 0.07778; --cf-t-brilho: 0.52778; --cf-t-cartao: 0.40000 }
+  .cf-step:nth-child(2), .cf-cards > :nth-child(2) { --cf-t-ponto: 0.18889; --cf-t-digita: 0.21667; --cf-t-bolha: 0.26389; --cf-t-linha: 0.11250; --cf-t-brilho: 0.59028; --cf-t-cartao: 0.40667 }
+  .cf-step:nth-child(3), .cf-cards > :nth-child(3) { --cf-t-ponto: 0.27778; --cf-t-digita: 0.30556; --cf-t-bolha: 0.35278; --cf-t-linha: 0.14722; --cf-t-brilho: 0.65278; --cf-t-cartao: 0.41333 }
+  .cf-step:nth-child(4), .cf-cards > :nth-child(4) { --cf-t-ponto: 0.36667; --cf-t-digita: 0.39444; --cf-t-bolha: 0.44167; --cf-t-linha: 0.18194; --cf-t-brilho: 0.71528; --cf-t-cartao: 0.42000 }
+
+  /* Fora de .is-live tudo ja esta no estado final: sem JS, ou com movimento
+     reduzido, a secao aparece pronta em vez de vazia. */
+  .cf.is-live .cf-line { animation: cf-linha calc(var(--cf-L) * 0.0347) linear calc(var(--cf-L) * var(--cf-t-linha)) both }
+  .cf.is-live .cf-line::after { animation: cf-brilho calc(var(--cf-L) * 0.0625) cubic-bezier(0.45, 0, 0.55, 1) calc(var(--cf-L) * var(--cf-t-brilho)) both }
+  .cf.is-live .cf-dot { animation: cf-ponto calc(var(--cf-L) * 0.0278) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--cf-L) * var(--cf-t-ponto)) both }
+  .cf.is-live .cf-ring { animation: cf-anel calc(var(--cf-L) * 0.0556) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--cf-L) * var(--cf-t-ponto)) both }
+  .cf.is-live .cf-copy { animation: cf-sobe calc(var(--cf-L) * 0.0389) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--cf-L) * var(--cf-t-ponto)) both }
+  .cf.is-live .cf-typing { animation: cf-digita calc(var(--cf-L) * 0.0528) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--cf-L) * var(--cf-t-digita)) both }
+  .cf.is-live .cf-bubble { animation: cf-bolha calc(var(--cf-L) * 0.025) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--cf-L) * var(--cf-t-bolha)) both }
+  .cf.is-live .cf-card { animation: cf-cartao calc(var(--cf-L) * 0.0611) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--cf-L) * var(--cf-t-cartao)) both }
+  .cf.is-live .cf-card-fim { animation: cf-selo calc(var(--cf-L) * 0.1244) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--cf-L) * var(--cf-t-cartao)) both }
+
+  @keyframes cf-linha { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+  @keyframes cf-brilho {
+    0% { opacity: 0; background-position: -60% 0 }
+    14%, 86% { opacity: 0.9 }
+    100% { opacity: 0; background-position: 160% 0 }
+  }
+  @keyframes cf-ponto {
+    from { opacity: 0.45; background-color: transparent; border-color: color-mix(in srgb, var(--color-accent-200) 26%, transparent); box-shadow: none }
+    to { opacity: 1; background-color: var(--cf-ac); border-color: var(--cf-ac); box-shadow: var(--cf-halo) }
+  }
+  @keyframes cf-anel {
+    0% { opacity: 0; transform: scale(0.5) }
+    25% { opacity: 0.5; transform: scale(1.05) }
+    100% { opacity: 0; transform: scale(2.5) }
+  }
+  @keyframes cf-sobe { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+  @keyframes cf-digita {
+    0% { opacity: 0; transform: translateY(6px) scale(0.92) }
+    32%, 74% { opacity: 1; transform: none }
+    100% { opacity: 0; transform: scale(0.92) }
+  }
+  @keyframes cf-bolha { from { opacity: 0; transform: translateY(10px) scale(0.95) } to { opacity: 1; transform: none } }
+  @keyframes cf-cartao {
+    0%, 100% { border-color: var(--cf-edge); box-shadow: none }
+    35% { border-color: var(--cf-ac); box-shadow: var(--cf-pulse) }
+  }
+  @keyframes cf-selo {
+    0% { border-color: var(--cf-edge); box-shadow: none }
+    31% { border-color: var(--cf-ac); box-shadow: var(--cf-pulse) }
+    49% { border-color: var(--cf-edge); box-shadow: none }
+    100% { border-color: var(--cf-fim); box-shadow: 0 0 26px color-mix(in srgb, var(--color-accent) 16%, transparent) }
+  }
+
+  @media (max-width: 900px) {
+    .cf-steps, .cf-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 32px !important }
+    .cf-cards { margin-top: 48px }
+    .cf-step:nth-child(2n) .cf-line { margin-right: 0 }
+  }
+  @media (max-width: 620px) {
+    .cf-steps, .cf-cards { grid-template-columns: 1fr !important; gap: 28px !important }
+    .cf-step .cf-line { margin-right: 0 }
+    .cf-chat { min-height: 0 }
+    .cf-rail { margin: 16px 0 14px }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cf.is-live *, .cf.is-live .cf-line::after { animation: none !important }
+  }
+
+  /* ---- Protecao de dados ----
+     Portada de "Proteção de dados/Protecao de Dados.dc.html". Os cartoes nao
+     usam o .card do design system: aquele e um cartao pequeno, sem borda e
+     com menos da metade do respiro deste. */
+  .dados-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: stretch }
+  .dados-card {
+    display: flex; flex-direction: column; gap: 14px; padding: 26px;
+    border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+    background: var(--color-surface); box-shadow: var(--shadow-sm);
+  }
+  .dados-card svg { color: color-mix(in srgb, var(--color-text) 55%, transparent) }
+  .dados-card h3 { margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: 16px; line-height: 1.3 }
+  .dados-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 68%, transparent); text-wrap: pretty }
+  .dados-card.is-destaque { border-color: var(--color-accent-700); background: var(--color-accent-900) }
+  .dados-card.is-destaque svg { color: var(--color-accent) }
+  .dados-card.is-destaque p { color: color-mix(in srgb, var(--color-text) 80%, transparent) }
+  .dados-rodape {
+    margin: 40px 0 0; padding-top: 22px; border-top: 1px solid var(--color-divider);
+    max-width: 68ch; font-size: 13.5px; line-height: 1.6; text-wrap: pretty;
+    color: color-mix(in srgb, var(--color-text) 58%, transparent);
+  }
+  @media (max-width: 1040px) {
+    .dados-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 18px !important }
+  }
+  @media (max-width: 620px) {
+    .dados-grid { grid-template-columns: 1fr !important }
+  }
+</style>
+</helmet>
+
+<div style="background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); min-height: 100vh; overflow-x: hidden">
+
+  <div style="position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--color-bg) 82%, transparent)">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; gap: 28px">
+      <div style="display: flex; align-items: baseline; gap: 8px; margin-right: auto">
+        <span style="font-family: var(--font-heading); font-weight: 500; font-size: 19px; letter-spacing: -0.02em">ImobiAtende</span>
+        <span style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400)">IA no WhatsApp</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 22px; font-size: 13.5px">
+        <a href="#problema" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">O problema</a>
+        <a href="#funciona" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">Como funciona</a>
+        <a href="#conversa" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">A conversa</a>
+        <a href="#painel" style="color: color-mix(in srgb, var(--color-text) 70%, transparent); text-decoration: none">Painel</a>
+        <a class="btn btn-primary" href="https://wa.me/5547992465067?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20demonstra%C3%A7%C3%A3o%20do%20ImobiAtende" target="_blank" rel="noopener">Agendar demonstração</a>
+      </div>
+    </div>
+  </div>
+
+  <section style="max-width: 1180px; margin: 0 auto; padding: 72px 32px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 40px; align-items: center">
+    <div>
+      <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 28px">Solução de vendas com IA para imobiliárias</div>
+      <h1 style="font-size: 48px; line-height: 1.06; letter-spacing: -0.03em; margin: 0 0 24px; max-width: 15ch">Sua imobiliária responde em segundos. Sempre.</h1>
+      <p style="font-size: 18px; line-height: 1.6; max-width: 46ch; color: color-mix(in srgb, var(--color-text) 78%, transparent); text-wrap: pretty">Atendimento automático e qualificação de clientes no WhatsApp da sua imobiliária — 24 horas por dia.</p>
+      <div style="display: flex; gap: 34px; margin-top: 56px; flex-wrap: wrap">
+        <div>
+          <div style="font-family: var(--font-heading); font-size: 26px; color: var(--color-accent-300)">24/7</div>
+          <div style="font-size: 12.5px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">Nenhum lead sem resposta</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-heading); font-size: 26px; color: var(--color-accent-300)">Segundos</div>
+          <div style="font-size: 12.5px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">Até o primeiro atendimento</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-heading); font-size: 26px; color: var(--color-accent-300)">Carteira real</div>
+          <div style="font-size: 12.5px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">Preço e disponibilidade do seu catálogo de imóveis</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position: relative">
+      <div style="position: absolute; inset: -40px -30px; background: radial-gradient(55% 45% at 50% 25%, color-mix(in srgb, var(--color-accent) 20%, transparent), transparent 72%); filter: blur(12px); pointer-events: none"></div>
+      <dc-import name="Chat Imobiliaria" hint-size="620px,800px" style="position: relative"></dc-import>
+    </div>
+  </section>
+
+  <section id="problema" style="max-width: 1180px; margin: 0 auto; padding: 24px 32px 104px">
+    <div style="height: 1px; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent); margin-bottom: 56px"></div>
+    <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">O problema</div>
+    <h2 style="font-size: 36px; max-width: 22ch; margin: 0 0 48px; letter-spacing: -0.025em">Todo lead sem resposta é uma venda da concorrência.</h2>
+    <div class="funil-grid">
+      <x-import component-from-global-scope="FunilVazando" show-counter="{{ funilContador }}" particle-density="{{ funilDensidade }}" hint-size="100%,100%"></x-import>
+      <div class="funil-itens">
+        <div style="display: flex; gap: 20px; align-items: baseline; border-top: 1px solid var(--color-divider); padding-top: 16px">
+          <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); flex: none; width: 22px">01</div>
+          <p style="font-size: 15.5px; line-height: 1.55; margin: 0; text-wrap: pretty">Leads que chegam à noite ou no fim de semana ficam sem resposta.</p>
+        </div>
+        <div style="display: flex; gap: 20px; align-items: baseline; border-top: 1px solid var(--color-divider); padding-top: 16px">
+          <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); flex: none; width: 22px">02</div>
+          <p style="font-size: 15.5px; line-height: 1.55; margin: 0; text-wrap: pretty">Corretor perde horas respondendo as mesmas perguntas básicas.</p>
+        </div>
+        <div style="display: flex; gap: 20px; align-items: baseline; border-top: 1px solid var(--color-divider); padding-top: 16px">
+          <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); flex: none; width: 22px">03</div>
+          <p style="font-size: 15.5px; line-height: 1.55; margin: 0; text-wrap: pretty">Curiosos misturados com compradores reais na mesma fila.</p>
+        </div>
+        <div style="display: flex; gap: 20px; align-items: baseline; border-top: 1px solid var(--color-divider); padding-top: 16px">
+          <div style="font-family: var(--font-heading); font-size: 13px; color: var(--color-accent-400); flex: none; width: 22px">04</div>
+          <p style="font-size: 15.5px; line-height: 1.55; margin: 0; text-wrap: pretty">Demora no contato faz o cliente fechar com a concorrência.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculadora" style="max-width: 1180px; margin: 0 auto; padding: 96px 32px">
+    <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">A conta</div>
+    <h2 style="font-size: 36px; max-width: 24ch; margin: 0 0 12px; letter-spacing: -0.025em">Quanto a sua imobiliária perde por mês em leads sem resposta.</h2>
+    <p style="max-width: 52ch; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 48px">Coloque os seus números. A conta é refeita a cada ajuste e soma a comissão do corretor à da imobiliária.</p>
+
+    <div class="calc-grid">
+
+      <div>
+        <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 26px">Seus números</div>
+        <div style="display: flex; flex-direction: column; gap: 26px">
+
+          <label style="display: block">
+            <span style="display: block; font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 8px">Clientes que chamam por mês</span>
+            <input class="input calc-num" type="number" min="0" step="1" value="{{ clientes }}" onChange="{{ onClientes }}" style="max-width: 300px; min-height: 46px; padding: 10px 14px; font-family: var(--font-heading); font-size: 17px; font-variant-numeric: tabular-nums" />
+          </label>
+
+          <label style="display: block">
+            <span style="display: block; font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 8px">Valor do imóvel (ticket médio)</span>
+            <div style="position: relative; max-width: 300px">
+              <span style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; color: color-mix(in srgb, var(--color-text) 50%, transparent); pointer-events: none">R$</span>
+              <input class="input" type="text" inputMode="numeric" value="{{ imovelTexto }}" onChange="{{ onImovel }}" style="min-height: 46px; padding: 10px 14px 10px 42px; font-family: var(--font-heading); font-size: 17px; font-variant-numeric: tabular-nums" />
+            </div>
+          </label>
+
+          <div style="height: 1px; background: var(--color-divider); margin: 2px 0"></div>
+
+          <sc-for list="{{ percentuais }}" as="p" hint-placeholder-count="4">
+            <div>
+              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px">
+                <span style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); text-wrap: pretty">{{ p.label }}</span>
+                <div style="display: flex; align-items: baseline; gap: 4px; flex: none">
+                  <input class="input calc-num" type="number" min="0" max="100" step="0.1" value="{{ p.value }}" onChange="{{ p.onChange }}" aria-label="{{ p.label }}" style="width: 76px; min-height: 32px; padding: 4px 8px; text-align: right; font-family: var(--font-heading); font-size: 15px; font-variant-numeric: tabular-nums" />
+                  <span style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 50%, transparent)">%</span>
+                </div>
+              </div>
+              <input class="calc-range" type="range" min="0" max="100" step="0.1" value="{{ p.value }}" onChange="{{ p.onChange }}" tabindex="-1" aria-hidden="true" />
+            </div>
+          </sc-for>
+
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 26px">O que isso significa por mês</div>
+
+        <div class="calc-out" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--color-divider); border-radius: var(--radius-md); overflow: hidden">
+          <div style="background: var(--color-surface); padding: 20px">
+            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Leads perdidos</div>
+            <div style="font-family: var(--font-heading); font-size: 26px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{ leadsPerdidos }}</div>
+          </div>
+          <div style="background: var(--color-surface); padding: 20px">
+            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Vendas perdidas</div>
+            <div style="font-family: var(--font-heading); font-size: 26px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{ vendasPerdidas }}</div>
+          </div>
+          <div style="background: var(--color-surface); padding: 20px">
+            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Comissão do corretor</div>
+            <div class="calc-loss" style="font-family: var(--font-heading); font-size: 21px; letter-spacing: -0.02em">{{ comissaoCorretor }}</div>
+          </div>
+          <div style="background: var(--color-surface); padding: 20px">
+            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Comissão da imobiliária</div>
+            <div class="calc-loss" style="font-family: var(--font-heading); font-size: 21px; letter-spacing: -0.02em">{{ comissaoImobiliaria }}</div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 24px 2px; border-bottom: 1px solid var(--color-divider)">
+          <div style="font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 70%, transparent)">Perda no mês</div>
+          <div class="calc-loss" style="font-family: var(--font-heading); font-size: 27px; letter-spacing: -0.025em; white-space: nowrap">{{ prejuizoMes }}</div>
+        </div>
+
+        <div style="margin-top: 26px; background: var(--color-surface); border-radius: var(--radius-md); overflow: hidden">
+          <div style="height: 3px; background: var(--color-accent-500)"></div>
+          <div style="padding: 30px 28px 32px">
+            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 6px">Perda Projetada</div>
+            <div style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">em 12 meses</div>
+            <div class="calc-loss" style="margin-top: 18px; font-family: var(--font-heading); font-size: clamp(30px, 4.4vw, 44px); line-height: 1.06; letter-spacing: -0.035em">{{ prejuizoAno }}</div>
+            <div style="height: 1px; background: var(--color-divider); margin: 26px 0 18px"></div>
+            <p style="margin: 0; font-size: 13.5px; line-height: 1.55; color: color-mix(in srgb, var(--color-text) 65%, transparent); text-wrap: pretty">{{ resumo }}</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="funciona" style="background: linear-gradient(180deg, var(--color-section) 0%, color-mix(in srgb, var(--color-section) 78%, var(--color-bg)) 100%); padding: 88px 0">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px">
+      <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 18px">Como funciona</div>
+      <h2 style="font-size: 36px; max-width: 24ch; margin: 0 0 56px; letter-spacing: -0.025em">Quatro etapas entre a mensagem e o corretor.</h2>
+
+      <div class="cf">
+        <div class="cf-steps">
+          <div class="cf-step">
+            <div class="cf-chat">
+              <div class="cf-typing cf-cliente" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="cf-bubble cf-cliente">Olá, vocês têm apto de 1 quarto?</div>
+            </div>
+            <div class="cf-rail" aria-hidden="true">
+              <span class="cf-dot"><span class="cf-ring"></span></span>
+              <span class="cf-line"></span>
+            </div>
+            <div class="cf-copy">
+              <div class="cf-label">Etapa 1</div>
+              <p class="cf-text">Cliente chama no WhatsApp da imobiliária, a qualquer hora.</p>
+            </div>
+          </div>
+          <div class="cf-step">
+            <div class="cf-chat">
+              <div class="cf-typing cf-bot" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="cf-bubble cf-bot">Temos vários aptos de 1 quarto. Você tem preferência de bairro?</div>
+            </div>
+            <div class="cf-rail" aria-hidden="true">
+              <span class="cf-dot"><span class="cf-ring"></span></span>
+              <span class="cf-line"></span>
+            </div>
+            <div class="cf-copy">
+              <div class="cf-label">Etapa 2</div>
+              <p class="cf-text">O assistente responde na hora: tira dúvidas e consulta a carteira de imóveis em tempo real.</p>
+            </div>
+          </div>
+          <div class="cf-step">
+            <div class="cf-chat">
+              <div class="cf-typing cf-cliente" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="cf-bubble cf-cliente">Gostei deste de 90 m², pode agendar uma visita?</div>
+            </div>
+            <div class="cf-rail" aria-hidden="true">
+              <span class="cf-dot"><span class="cf-ring"></span></span>
+              <span class="cf-line"></span>
+            </div>
+            <div class="cf-copy">
+              <div class="cf-label">Etapa 3</div>
+              <p class="cf-text">Identifica o que o cliente procura, orçamento e intenção de compra.</p>
+            </div>
+          </div>
+          <div class="cf-step">
+            <div class="cf-chat">
+              <div class="cf-typing cf-bot" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="cf-bubble cf-bot">Cliente André, interessado na visita do apto de 90 m² da Avenida Brasil, código 8765</div>
+            </div>
+            <div class="cf-rail" aria-hidden="true">
+              <span class="cf-dot"><span class="cf-ring"></span></span>
+              <span class="cf-line"></span>
+            </div>
+            <div class="cf-copy">
+              <div class="cf-label">Etapa 4</div>
+              <p class="cf-text">Passa ao corretor só os contatos qualificados, com o resumo da conversa.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cf-cards">
+          <div class="card cf-card">
+            <div class="card-title" style="color: var(--color-text)">Atendimento 24/7</div>
+            <p class="card-body" style="font-size: 13.5px">Nenhum lead fica sem resposta, nem de madrugada.</p>
+          </div>
+          <div class="card cf-card">
+            <div class="card-title" style="color: var(--color-text)">Resposta imediata</div>
+            <p class="card-body" style="font-size: 13.5px">O cliente é atendido em segundos, antes de procurar outra imobiliária.</p>
+          </div>
+          <div class="card cf-card">
+            <div class="card-title" style="color: var(--color-text)">Corretor focado em quem compra</div>
+            <p class="card-body" style="font-size: 13.5px">A equipe recebe apenas contatos com real intenção de compra.</p>
+          </div>
+          <div class="card cf-card cf-card-fim">
+            <div class="card-title" style="color: var(--color-text)">Integração com a carteira</div>
+            <p class="card-body" style="font-size: 13.5px">Preço, metragem e disponibilidade direto do seu sistema.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="conversa" style="max-width: 1180px; margin: 0 auto; padding: 96px 32px 104px; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 64px; align-items: start">
+    <div style="background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--color-divider)">
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: var(--color-accent-800); color: var(--color-accent-100); display: grid; place-items: center; font-family: var(--font-heading); font-size: 14px">F</div>
+        <div style="margin-right: auto">
+          <div style="font-size: 13.5px; font-family: var(--font-heading)">Fernanda · ImobiAtende</div>
+          <div style="font-size: 11px; color: var(--color-accent-400)">envia fotos, plantas e documentos</div>
+        </div>
+        <button class="btn btn-ghost" onClick="{{ replay2 }}" style="font-size: 12px">Repetir</button>
+      </div>
+      <div ref="{{ scroll2 }}" style="height: 470px; overflow-y: auto; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{ chat2 }}" as="m" hint-placeholder-count="3">
+          <div style="animation: bubbleIn .35s ease both; display: flex; flex-direction: column; max-width: 84%; align-self: {{ m.align }}; align-items: {{ m.align }}">
+            <sc-if value="{{ m.isText }}" hint-placeholder-val="{{ true }}">
+              <div style="padding: 9px 12px; border-radius: 12px; font-size: 13.2px; line-height: 1.5; background: {{ m.bg }}; color: {{ m.fg }}">{{ m.text }}</div>
+            </sc-if>
+            <sc-if value="{{ m.isPhotos }}">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; border-radius: 12px; background: var(--color-accent-900)">
+                <img src="../assets/imovel-varanda.jpg" alt="Varanda com vista" style="grid-column: span 2; width: 100%; height: 120px; border-radius: 8px; object-fit: cover">
+                <img src="../assets/imovel-studio.jpg" alt="Quarto do apartamento" style="width: 100%; height: 88px; border-radius: 8px; object-fit: cover">
+                <img src="../assets/imovel-cozinha.jpg" alt="Cozinha do apartamento" style="width: 100%; height: 88px; border-radius: 8px; object-fit: cover">
+              </div>
+            </sc-if>
+            <div style="font-size: 10px; margin-top: 3px; color: color-mix(in srgb, var(--color-text) 40%, transparent)">{{ m.time }}</div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ typing2 }}">
+          <div style="align-self: flex-end; display: flex; gap: 4px; padding: 11px 13px; border-radius: 12px; background: var(--color-accent-900); animation: bubbleIn .3s ease both">
+            <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent-300); animation: dotPulse 1.1s infinite"></span>
+            <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent-300); animation: dotPulse 1.1s .15s infinite"></span>
+            <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent-300); animation: dotPulse 1.1s .3s infinite"></span>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+    <div style="padding-top: 12px">
+      <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">Conectado à carteira real</div>
+      <h2 style="font-size: 36px; max-width: 20ch; margin: 0 0 36px; letter-spacing: -0.025em">Fotos, preço e metragem vêm direto do seu sistema.</h2>
+      <div style="display: flex; flex-direction: column; gap: 22px; max-width: 46ch">
+        <div style="border-left: 1px solid var(--color-accent-700); padding-left: 16px">
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6">Sempre atualizados. O assistente nunca oferece um imóvel que já foi vendido ou alugado.</p>
+        </div>
+        <div style="border-left: 1px solid var(--color-accent-700); padding-left: 16px">
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6">Documentos e plantas são enviados na hora, sem depender do corretor.</p>
+        </div>
+        <div style="border-left: 1px solid var(--color-accent-700); padding-left: 16px">
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6">Você define o que o assistente sabe sobre cada imóvel: características, condomínio, documentação, condições de negociação. Ele nunca inventa nada além disso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-top: 1px solid var(--color-divider); border-bottom: 1px solid var(--color-divider); background: color-mix(in srgb, var(--color-surface) 45%, var(--color-bg))">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 88px 32px; display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 64px; align-items: center">
+      <div>
+        <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">Registro seguro, direto do chat</div>
+        <h2 style="font-size: 36px; max-width: 22ch; margin: 0 0 28px; letter-spacing: -0.025em">O corretor fecha a venda pelo próprio WhatsApp.</h2>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; max-width: 48ch">
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.6">
+            <span style="width: 18px; height: 1px; background: var(--color-accent); margin-top: 13px; flex: none"></span>
+            <span>Corretor recebe em seu WhatsApp o telefone e um resumo da conversa e dos interesses do cliente.</span>
+          </li>
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.6">
+            <span style="width: 18px; height: 1px; background: var(--color-accent); margin-top: 13px; flex: none"></span>
+            <span>A assistente reconhece o código do imóvel (A001) e o telefone do cliente na conversa.</span>
+          </li>
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.6">
+            <span style="width: 18px; height: 1px; background: var(--color-accent); margin-top: 13px; flex: none"></span>
+            <span>Nada é gravado sem confirmação: são duas etapas antes de marcar como vendido e registrar o desfecho.</span>
+          </li>
+          <li style="display: flex; gap: 12px; font-size: 15.5px; line-height: 1.6">
+            <span style="width: 18px; height: 1px; background: var(--color-accent); margin-top: 13px; flex: none"></span>
+            <span>A carteira e os relatórios são atualizados na hora — sem abrir nenhum painel.</span>
+          </li>
+        </ul>
+      </div>
+      <div style="background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <div style="width: 30px; height: 30px; border-radius: 50%; background: var(--color-accent-800); color: var(--color-accent-100); display: grid; place-items: center; font-family: var(--font-heading); font-size: 13px">F</div>
+          <div style="font-size: 12.5px; color: color-mix(in srgb, var(--color-text) 60%, transparent)">Fernanda · ImobiAtende → corretor</div>
+        </div>
+        <div style="align-self: flex-start; max-width: 96%; padding: 12px 14px; border-radius: 12px; background: var(--color-accent-900); color: var(--color-accent-100); font-size: 13.4px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px">
+          <div>Lead encaminhado para você (registro do que foi enviado):</div>
+          <div><span style="color: color-mix(in srgb, var(--color-accent-100) 62%, transparent)">Cliente:</span> Daniel Campetti</div>
+          <div><span style="color: color-mix(in srgb, var(--color-accent-100) 62%, transparent)">WhatsApp:</span> 554792465067</div>
+          <div><span style="color: color-mix(in srgb, var(--color-accent-100) 62%, transparent)">Resumo:</span> Cliente procura apartamento de 2 quartos no Centro para compra, orçamento até 800k. Se interessou pelo A006 (Centro, 2 quartos, 68m², R$ 820.000) e quer negociar um desconto de R$ 20.000. Já recebeu 3 fotos do imóvel.</div>
+          <div style="font-size: 10px; align-self: flex-end; color: color-mix(in srgb, var(--color-accent-200) 55%, transparent)">17:06</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="painel" style="max-width: 1180px; margin: 0 auto; padding: 96px 32px">
+    <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">Painel de controle</div>
+    <h2 style="font-size: 36px; margin: 0 0 12px; letter-spacing: -0.025em">O assistente atende, mas quem manda é você.</h2>
+    <p style="max-width: 50ch; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 44px">Conversas, carteira, usuários e escala num só lugar. O corretor entra no chat com um clique e o bot sai de cena.</p>
+
+    <div style="border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; background: var(--color-surface); display: grid; grid-template-columns: 168px 264px minmax(0, 1fr)">
+      <div style="padding: 16px 12px; background: color-mix(in srgb, var(--color-bg) 60%, var(--color-surface)); display: flex; flex-direction: column; gap: 2px">
+        <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); padding: 4px 8px 12px">ImobiAtende · Painel</div>
+        <div style="font-size: 13px; padding: 7px 9px; border-radius: 6px; background: var(--color-accent-900); color: var(--color-accent-100)">Conversas</div>
+        <div style="font-size: 13px; padding: 7px 9px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">Relatórios</div>
+        <div style="font-size: 13px; padding: 7px 9px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">Imóveis</div>
+        <div style="font-size: 13px; padding: 7px 9px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">Usuários</div>
+        <div style="font-size: 13px; padding: 7px 9px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">Grupos</div>
+        <div style="font-size: 13px; padding: 7px 9px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">Escala</div>
+        <div style="font-size: 13px; padding: 7px 9px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">Financeiro</div>
+        <div style="font-size: 13px; padding: 7px 9px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">Configurações</div>
+      </div>
+
+      <div style="border-left: 1px solid var(--color-divider); padding: 14px 12px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <span class="tag tag-accent">Todas · 4</span>
+          <span class="tag tag-neutral">ImobiAtende · 2</span>
+          <span class="tag tag-outline">Atenção · 1</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px">
+          <div style="padding: 10px; border-radius: 8px; background: var(--color-accent-900)">
+            <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Marcos T.</span><span style="font-size: 11px; color: color-mix(in srgb, var(--color-accent-100) 60%, transparent)">14:26</span></div>
+            <div style="font-size: 11.5px; color: color-mix(in srgb, var(--color-accent-100) 70%, transparent)">Apto 1Q — Nações · ImobiAtende</div>
+          </div>
+          <div style="padding: 10px; border-radius: 8px; background: color-mix(in srgb, var(--color-text) 4%, transparent)">
+            <div style="display: flex; justify-content: space-between; font-size: 13px"><span>João M.</span><span style="font-size: 11px; color: color-mix(in srgb, var(--color-text) 45%, transparent)">21:50</span></div>
+            <div style="font-size: 11.5px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">Apto 2 quartos — Centro · agendado</div>
+          </div>
+          <div style="padding: 10px; border-radius: 8px; background: color-mix(in srgb, var(--color-text) 4%, transparent)">
+            <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Ana P.</span><span style="font-size: 11px; color: color-mix(in srgb, var(--color-text) 45%, transparent)">13:58</span></div>
+            <div style="font-size: 11.5px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">Apto 1Q — Vila Nova · aguardando corretor</div>
+          </div>
+          <div style="padding: 10px; border-radius: 8px; background: color-mix(in srgb, var(--color-text) 4%, transparent)">
+            <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Carla S.</span><span style="font-size: 11px; color: color-mix(in srgb, var(--color-text) 45%, transparent)">13:41</span></div>
+            <div style="font-size: 11.5px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">Cobertura — Centro · ImobiAtende</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-left: 1px solid var(--color-divider); display: flex; flex-direction: column">
+        <div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--color-divider)">
+          <span style="font-size: 13.5px; font-family: var(--font-heading)">Marcos T.</span>
+          <span style="font-size: 11px; color: var(--color-accent-400)">● on-line</span>
+          <button class="btn btn-primary" style="margin-left: auto; font-size: 12.5px">Assumir conversa</button>
+        </div>
+        <div style="padding: 16px; display: flex; flex-direction: column; gap: 9px; flex: 1">
+          <div style="align-self: flex-start; max-width: 74%; padding: 9px 12px; border-radius: 12px; font-size: 13px; line-height: 1.5; background: var(--color-neutral-900)">Gostaria de saber sobre este apartamento de 1 quarto no bairro Nações.</div>
+          <div style="align-self: flex-end; max-width: 74%; padding: 9px 12px; border-radius: 12px; font-size: 13px; line-height: 1.5; background: var(--color-accent-900); color: var(--color-accent-100)">Claro! É um apartamento de 1 quarto com 45 m², sacada, 1 vaga de garagem e mobília planejada na cozinha. Fica a duas quadras do parque, em prédio com portaria 24h.</div>
+          <div style="align-self: flex-start; padding: 9px 12px; border-radius: 12px; font-size: 13px; background: var(--color-neutral-900)">Qual valor da locação?</div>
+          <div style="align-self: flex-end; padding: 9px 12px; border-radius: 12px; font-size: 13px; background: var(--color-accent-900); color: var(--color-accent-100)">R$ 1.800,00 com adição de R$ 250,00 de condomínio.</div>
+          <div style="align-self: flex-start; padding: 9px 12px; border-radius: 12px; font-size: 13px; background: var(--color-neutral-900)">Gostei muito, posso visitar?</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; margin-top: 40px">
+      <div>
+        <div style="font-family: var(--font-heading); font-size: 16px; margin-bottom: 8px">Assumir a conversa</div>
+        <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 68%, transparent)">O corretor entra no chat com um clique e o bot sai de cena automaticamente. Sem cliente ouvindo duas vozes.</p>
+      </div>
+      <div>
+        <div style="font-family: var(--font-heading); font-size: 16px; margin-bottom: 8px">Gestão da carteira</div>
+        <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 68%, transparent)">Cadastre imóveis, atualize preço e disponibilidade, marque como vendido ou alugado. O assistente usa a informação nova na hora.</p>
+      </div>
+      <div>
+        <div style="font-family: var(--font-heading); font-size: 16px; margin-bottom: 8px">Descrição dos imóveis</div>
+        <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 68%, transparent)">Você define o que o assistente sabe sobre cada imóvel: características, condomínio, documentação, condições de negociação.</p>
+      </div>
+      <div>
+        <div style="font-family: var(--font-heading); font-size: 16px; margin-bottom: 8px">Fotos e mídia</div>
+        <p style="margin: 0; font-size: 13.5px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 68%, transparent)">Suba as fotos de cada imóvel e o assistente envia direto no WhatsApp do cliente, sem depender de ninguém.</p>
+      </div>
+    </div>
+  </section>
+
+  <sc-if value="{{ mostrarPermissoes }}" hint-placeholder-val="{{ true }}">
+    <section style="max-width: 1180px; margin: 0 auto; padding: 0 32px 104px">
+      <div style="height: 1px; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent); margin-bottom: 56px"></div>
+      <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">Quem controla o quê</div>
+      <h2 style="font-size: 36px; max-width: 24ch; margin: 0 0 16px; letter-spacing: -0.025em">Três perfis de usuário, cada um com o acesso certo.</h2>
+      <p style="max-width: 62ch; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 44px; text-wrap: pretty">Numa imobiliária, várias pessoas mexem no mesmo sistema — e cada acesso errado é um risco: um preço alterado sem querer, um lead encaminhado à pessoa errada, dados financeiros expostos. O dono define quem pode configurar, quem pode atender e quem apenas recebe leads. Todo mundo trabalha, ninguém quebra nada.</p>
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: start">
+        <table class="table">
+          <thead>
+            <tr><th>Permissão</th><th style="text-align: center">Gerente</th><th style="text-align: center">Operador</th><th style="text-align: center">Atendente</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Gerenciar usuários</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td></tr>
+            <tr><td>Financeiro</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td></tr>
+            <tr><td>Editar instrução / trocar vertical</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td></tr>
+            <tr><td>Atender conversas (assumir/devolver)</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: var(--color-accent-300)">✓</td></tr>
+            <tr><td>Encaminhar leads</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td></tr>
+            <tr><td>Ser destino (recebe lead no WhatsApp)</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td><td style="text-align: center; color: color-mix(in srgb, var(--color-text) 35%, transparent)">—</td><td style="text-align: center; color: var(--color-accent-300)">✓</td></tr>
+            <tr><td>Minha conta (nome/senha própria)</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: var(--color-accent-300)">✓</td><td style="text-align: center; color: var(--color-accent-300)">✓</td></tr>
+          </tbody>
+        </table>
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div class="card elev-sm">
+            <div class="card-kicker">Gerente</div>
+            <p class="card-body">O dono ou gerente. Controla usuários, financeiro e as instruções do assistente.</p>
+          </div>
+          <div class="card elev-sm">
+            <div class="card-kicker">Operador</div>
+            <p class="card-body">A equipe de atendimento. Assume conversas e encaminha leads, sem acesso às configurações.</p>
+          </div>
+          <div class="card elev-sm">
+            <div class="card-kicker">Atendente</div>
+            <p class="card-body">O corretor na ponta. Recebe os leads qualificados direto no WhatsApp e atende conversas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <section id="dados" style="max-width: 1180px; margin: 0 auto; padding: 0 32px 104px">
+    <div style="height: 1px; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent); margin-bottom: 56px"></div>
+    <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">Proteção de dados</div>
+    <h2 style="font-size: 36px; max-width: 24ch; margin: 0 0 16px; letter-spacing: -0.025em">Seus leads são seus.</h2>
+    <p style="max-width: 62ch; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 44px; text-wrap: pretty">A carteira de contatos é o ativo da sua imobiliária. O contrato diz isso por escrito.</p>
+
+    <div class="dados-grid">
+      <article class="dados-card">
+        <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"></path><path d="M14 3v4h4"></path><path d="M9.5 13h5"></path><path d="M9.5 16.5h3"></path></svg>
+        <h3>Propriedade em contrato</h3>
+        <p>Conversas, contatos e histórico pertencem à imobiliária, com cláusula explícita.</p>
+      </article>
+
+      <article class="dados-card">
+        <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v12c0 1.66 3.13 3 7 3s7-1.34 7-3V6"></path><path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3"></path></svg>
+        <h3>Banco dedicado</h3>
+        <p>Cada imobiliária tem seu próprio banco de dados. Nada é compartilhado entre clientes.</p>
+      </article>
+
+      <article class="dados-card">
+        <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10V7.5a7 7 0 0 1 14 0V10"></path><rect x="4" y="10" width="16" height="10.5" rx="1.5"></rect><path d="M12 14v3"></path></svg>
+        <h3>Acesso controlado</h3>
+        <p>Cada corretor vê apenas o que lhe compete, com registro de quem acessou o quê.</p>
+      </article>
+
+      <article class="dados-card is-destaque">
+        <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h7"></path><path d="M15.5 8.5 19 12l-3.5 3.5"></path><path d="M19 12h-9"></path></svg>
+        <h3>Saída sem retenção</h3>
+        <p>Cancelou? Exporta tudo em formato aberto e os dados são eliminados.</p>
+      </article>
+    </div>
+
+    <p class="dados-rodape">Conformidade com a LGPD, com base legal definida para o tratamento e atendimento aos direitos do titular.</p>
+  </section>
+
+  <section id="demo" style="background: linear-gradient(180deg, color-mix(in srgb, var(--color-section) 85%, var(--color-bg)) 0%, var(--color-bg) 100%)">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 104px 32px 88px">
+      <h2 style="font-size: 46px; max-width: 22ch; margin: 0 0 20px; letter-spacing: -0.03em; line-height: 1.08">Pronto para nunca mais perder um cliente por falta de resposta?</h2>
+      <p style="font-size: 17px; max-width: 54ch; color: color-mix(in srgb, var(--color-text) 80%, transparent); margin: 0 0 36px">Agende uma demonstração gratuita de 10 minutos, na sua imobiliária ou por vídeo. O ImobiAtende foi desenvolvido para o dia a dia real de uma imobiliária.</p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 64px">
+        <a class="btn btn-primary" href="https://wa.me/5547992465067" style="padding: 12px 20px; font-size: 15px">Falar no WhatsApp — (47) 99246-5067</a>
+        <a class="btn btn-secondary" href="https://linkedin.com/in/danielscnieto" style="padding: 12px 20px; font-size: 15px">linkedin.com/in/danielscnieto</a>
+      </div>
+      <div style="height: 1px; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent); margin-bottom: 28px"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: baseline; font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 62%, transparent)">
+        <span style="font-family: var(--font-heading); font-size: 16px; color: var(--color-text)">Daniel Silverio Campetti Nieto</span>
+        <span>Engenheiro de Software</span>
+        <span style="margin-left: auto">ImobiAtende · Assistente de IA para imobiliárias</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;velocidade&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.5,&quot;max&quot;:2.5,&quot;step&quot;:0.25,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Conversa&quot;},&quot;autoPlay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Conversa&quot;},&quot;mostrarPermissoes&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Seções&quot;},&quot;clientesIniciais&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1000,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:10000,&quot;section&quot;:&quot;Calculadora&quot;},&quot;perdidosIniciais&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:10,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;conversaoIniciais&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;comissaoCorretorInicial&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:3,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;comissaoImobiliariaInicial&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:3,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Calculadora&quot;},&quot;valorImovelInicial&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1000000,&quot;tsType&quot;:&quot;number&quot;,&quot;min&quot;:0,&quot;max&quot;:10000000,&quot;step&quot;:10000,&quot;section&quot;:&quot;Calculadora&quot;},&quot;funilContador&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Funil&quot;},&quot;funilDensidade&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.3,&quot;max&quot;:1,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Funil&quot;}}">
+const CHAT1 = [
+  ["c", "Boa noite, vi um apartamento de 2 quartos no anúncio de vocês. Ainda está disponível?", "21:47"],
+  ["a", "Olá! Tudo bem? Me chamo Fernanda, sou assistente de vendas na Center Imóveis. Sim, temos duas unidades: um de 68 m² no Centro e um de 74 m² com sacada no bairro América. Qual faixa de preço você tem em mente?", "21:47"],
+  ["c", "Até uns 450 mil. Aceita financiamento?", "21:48"],
+  ["a", "O apartamento do Centro sai por R$ 429.000 e entra bem no seu orçamento. Aceita financiamento em todos os bancos, com entrada a partir de 20%. Posso agendar sua visita? Temos horário amanhã às 10h ou às 15h.", "21:48"],
+  ["c", "Amanhã às 15h está bom.", "21:50"],
+  ["a", "Agendado! Já passei seus dados para o Rafael, nosso corretor. Ele vai entrar em contato.", "21:50"]
+];
+
+const CHAT2 = [
+  ["c", "Oi, vocês têm apartamento com sacada no Centro?", "14:22"],
+  ["a", "Olá! Tudo bem? Me chamo Fernanda, sou assistente de vendas na Center Imóveis. Temos sim — um apartamento de 2 quartos, 74 m², com sacada gourmet, andar alto. R$ 465.000.", "14:22"],
+  ["c", "Tem foto?", "14:23"],
+  ["photos", "", "14:23"],
+  ["c", "Gostei. O condomínio tem área de lazer?", "14:25"],
+  ["a", "Tem piscina, academia e salão de festas. Condomínio de R$ 480. Posso te enviar a planta completa. Quer agendar uma visita?", "14:25"],
+  ["c", "Quero sim, sábado de manhã.", "14:26"],
+  ["a", "Perfeito. Sábado às 10h está reservado para você. Nosso corretor entrará em contato.", "14:26"]
+];
+
+class Component extends DCLogic {
+  state = {
+    n1: 0, n2: 0, t1: false, t2: false,
+    clientes: this.props.clientesIniciais ?? 1000,
+    perdidos: this.props.perdidosIniciais ?? 10,
+    conversao: this.props.conversaoIniciais ?? 1,
+    comCorretor: this.props.comissaoCorretorInicial ?? 3,
+    comImobiliaria: this.props.comissaoImobiliariaInicial ?? 3,
+    imovel: this.props.valorImovelInicial ?? 1000000,
+    imovelTexto: new Intl.NumberFormat("pt-BR").format(Math.round(this.props.valorImovelInicial ?? 1000000))
+  };
+
+  componentDidMount() {
+    this.timers = [];
+    this.refs1 = null;
+    const auto = this.props.autoPlay ?? true;
+    if (!auto) { this.setState({ n1: CHAT1.length, n2: CHAT2.length }); return; }
+    this.observe();
+  }
+
+  componentWillUnmount() { (this.timers || []).forEach(clearTimeout); }
+
+  observe() {
+    if (!this.el2 || this.started2) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting && !this.started2) { this.started2 = true; this.run(2, CHAT2, 300); io.disconnect(); }
+      });
+    }, { threshold: 0.35 });
+    io.observe(this.el2);
+  }
+
+  componentDidUpdate() {
+    [this.el1, this.el2].forEach((el) => { if (el) el.scrollTop = el.scrollHeight; });
+    this.observe();
+  }
+
+  speed() { return this.props.velocidade ?? 1; }
+
+  run(which, msgs, delay) {
+    const nKey = "n" + which, tKey = "t" + which;
+    (this.timers || []).forEach((t) => { if (t.which === which) clearTimeout(t.id); });
+    this.setState({ [nKey]: 0, [tKey]: false });
+    let t = delay;
+    const s = 1 / this.speed();
+    const push = (fn, at) => {
+      const id = setTimeout(fn, at * s);
+      this.timers.push({ id, which });
+    };
+    msgs.forEach((m, i) => {
+      const isBot = m[0] !== "c";
+      if (isBot) {
+        push(() => this.setState({ [tKey]: true }), t);
+        t += 900;
+      }
+      push(() => this.setState((st) => ({ [nKey]: i + 1, [tKey]: false })), t);
+      t += m[0] === "c" ? 900 : 1500;
+    });
+  }
+
+  shape(m) {
+    const bot = m[0] !== "c";
+    return {
+      text: m[1], time: m[2],
+      align: bot ? "flex-end" : "flex-start",
+      bg: bot ? "var(--color-accent-900)" : "var(--color-neutral-900)",
+      fg: bot ? "var(--color-accent-100)" : "var(--color-text)",
+      isText: m[0] === "a" || m[0] === "c",
+      isPhotos: m[0] === "photos"
+    };
+  }
+
+  /* ---- calculadora de leads perdidos ---- */
+
+  fmtInt(n) {
+    return new Intl.NumberFormat("pt-BR").format(Math.round(n || 0));
+  }
+
+  brl(n) {
+    return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      .format(Number.isFinite(n) ? n : 0);
+  }
+
+  num(v) {
+    const n = parseFloat(String(v).replace(",", "."));
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  pct(v) { return Math.min(100, Math.max(0, this.num(v))); }
+
+  setPct(key) {
+    return (e) => {
+      const raw = e.target.value;
+      this.setState({ [key]: raw === "" ? "" : this.pct(raw) });
+    };
+  }
+
+  calcVals() {
+    const s = this.state;
+    const clientes = Math.max(0, this.num(s.clientes));
+    const imovel = Math.max(0, this.num(s.imovel));
+    const leads = clientes * (this.pct(s.perdidos) / 100);
+    const vendas = leads * (this.pct(s.conversao) / 100);
+    const valCorretor = imovel * (this.pct(s.comCorretor) / 100) * vendas;
+    const valImobiliaria = imovel * (this.pct(s.comImobiliaria) / 100) * vendas;
+    const mes = valCorretor + valImobiliaria;
+    const dec = (n) => new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 }).format(n);
+    const r1 = (n) => Math.round(n * 10) / 10;
+    // Concordancia: abaixo de 1 o numero arredondado viraria "0 vendas".
+    const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    const frase = (n, subst, verbo) => {
+      if (r1(n) < 1) return "menos de " + (subst === "venda" ? "uma" : "um") + " " + subst + " " + verbo;
+      if (r1(n) === 1) return "1 " + subst + " " + verbo;
+      return dec(n) + " " + subst + "s " + verbo + "m";
+    };
+
+    return {
+      clientes: s.clientes,
+      imovelTexto: s.imovelTexto,
+      leadsPerdidos: dec(leads),
+      vendasPerdidas: dec(vendas),
+      comissaoCorretor: this.brl(valCorretor),
+      comissaoImobiliaria: this.brl(valImobiliaria),
+      prejuizoMes: this.brl(mes),
+      prejuizoAno: this.brl(mes * 12),
+      resumo: vendas > 0
+        ? cap(frase(vendas, "venda", "que não acontece") + " por mês, a partir de " + frase(leads, "lead", "que fica") + " sem atendimento.")
+        : "Preencha os seus números para ver o impacto.",
+      percentuais: [
+        { label: "Clientes perdidos por falta de atendimento", value: s.perdidos, onChange: this.setPct("perdidos") },
+        { label: "Clientes atendidos que fecham negócio", value: s.conversao, onChange: this.setPct("conversao") },
+        { label: "Comissão do corretor (sobre o imóvel)", value: s.comCorretor, onChange: this.setPct("comCorretor") },
+        { label: "Comissão da imobiliária (sobre o imóvel)", value: s.comImobiliaria, onChange: this.setPct("comImobiliaria") }
+      ],
+      onClientes: (e) => {
+        const raw = e.target.value;
+        this.setState({ clientes: raw === "" ? "" : Math.max(0, Math.round(this.num(raw))) });
+      },
+      onImovel: (e) => {
+        const digits = e.target.value.replace(/\D/g, "");
+        const v = digits === "" ? 0 : parseInt(digits, 10);
+        this.setState({ imovel: v, imovelTexto: digits === "" ? "" : this.fmtInt(v) });
+      }
+    };
+  }
+
+  renderVals() {
+    return {
+      chat1: CHAT1.slice(0, this.state.n1).map((m) => this.shape(m)),
+      chat2: CHAT2.slice(0, this.state.n2).map((m) => this.shape(m)),
+      typing1: this.state.t1,
+      typing2: this.state.t2,
+      scroll1: (el) => { this.el1 = el; },
+      scroll2: (el) => { this.el2 = el; this.observe(); },
+      replay1: () => this.run(1, CHAT1, 200),
+      replay2: () => this.run(2, CHAT2, 200),
+      mostrarPermissoes: this.props.mostrarPermissoes ?? true,
+      funilContador: this.props.funilContador ?? true,
+      funilDensidade: this.props.funilDensidade ?? 1,
+      ...this.calcVals()
+    };
+  }
+}
+
+</script>
+</body>
+</html>
