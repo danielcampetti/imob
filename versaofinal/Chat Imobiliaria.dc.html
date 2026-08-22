@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../_ds/nocturne-09543a8c-517d-45fa-b365-cea617932c68/styles.css">
+<script src="../_ds/nocturne-09543a8c-517d-45fa-b365-cea617932c68/_ds_bundle.js"></script>
+<style>
+@keyframes bubbleIn { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes dotPulse { 0%, 60%, 100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+@keyframes recPulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+body { margin: 0; background: var(--color-bg); }
+</style>
+</helmet>
+<div style="box-sizing: border-box; padding: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;">
+    <div style="color: var(--color-text); font-family: var(--font-heading); font-weight: 500; font-size: 17px; line-height: 1.25;">Atendimento de múltiplos clientes ao mesmo tempo</div>
+  </div>
+
+  <div ref="{{ stageRef }}" style="position: relative; width: 100%; max-width: 620px; height: 756px; perspective: 1400px; overflow: hidden; touch-action: pan-y;">
+    <sc-for list="{{ phones }}" as="p" hint-placeholder-count="3">
+      <div style="position: absolute; top: 30px; left: 50%; width: 340px; margin-left: -170px; opacity: {{ p.opacity }}; filter: {{ p.filter }}; transform: {{ p.transform }}; z-index: {{ p.z }}; transition: transform .55s cubic-bezier(.3,.9,.25,1), opacity .55s ease, filter .55s ease; will-change: transform;">
+
+        <div style="display: flex; align-items: baseline; justify-content: center; gap: 10px; margin-bottom: 10px; padding: 0 4px; opacity: {{ p.captionOpacity }}; transition: opacity .4s ease;">
+          <div style="color: color-mix(in srgb, var(--color-text) 75%, transparent); font-family: var(--font-heading); font-weight: 500; font-size: 13px; line-height: 1.3;">{{ p.caption }}</div>
+
+        </div>
+
+        <div style="position: relative; background: #101317; border-radius: 44px; padding: 10px; box-shadow: 0 30px 62px rgba(20,24,28,0.34), 0 2px 0 rgba(255,255,255,0.08) inset;">
+          <div style="position: relative; overflow: hidden; border-radius: 35px; background: #EDE4DA; height: 660px; display: flex; flex-direction: column;">
+
+            <div style="position: absolute; top: 0; left: 0; right: 0; height: 32px; z-index: 4; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; color: #EAF3F0; font: 600 11.5px/1 -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;">
+              <span>9:41</span>
+              <span style="display: flex; gap: 5px; align-items: center; opacity: .9;">
+                <svg width="14" height="10" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="1"></rect><rect x="4" y="5" width="2.6" height="6" rx="1"></rect><rect x="8" y="2.6" width="2.6" height="8.4" rx="1"></rect><rect x="12" y="0" width="2.6" height="11" rx="1"></rect></svg>
+                <svg width="19" height="10" viewBox="0 0 20 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="15" height="9.8" rx="2.6"></rect><rect x="2.2" y="2.2" width="10.6" height="6.6" rx="1.4" fill="currentColor" stroke="none"></rect><path d="M17.4 3.8v3.4" stroke-linecap="round" stroke-width="2"></path></svg>
+              </span>
+            </div>
+            <div style="position: absolute; top: 7px; left: 50%; transform: translateX(-50%); width: 108px; height: 25px; border-radius: 999px; background: #101317; z-index: 5;"></div>
+
+            <div style="flex: none; padding: 38px 11px 9px; background: #075E54; display: flex; align-items: center; gap: 9px;">
+              <svg width="10" height="17" viewBox="0 0 24 24" fill="none" stroke="#EAF3F0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M15 5l-7 7 7 7"></path></svg>
+              <div style="flex: none; width: 37px; height: 37px; border-radius: 50%; background: linear-gradient(160deg, #2E7D6F, #0B4A43); display: flex; align-items: center; justify-content: center;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#DCEFE9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 4l9 6.5"></path><path d="M5.5 9.6V20h13V9.6"></path><path d="M10 20v-5.4h4V20"></path></svg>
+              </div>
+              <div style="flex: 1; min-width: 0;">
+                <div style="color: #FFFFFF; font: 600 15px/1.2 -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Imobiliária Horizonte</div>
+                <div style="color: #A9D6CB; font: 400 12px/1.3 -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; margin-top: 2px;">{{ p.status }}</div>
+              </div>
+              <div style="flex: none; display: flex; align-items: center; gap: 16px; padding-right: 3px; color: #EAF3F0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6.5" width="13" height="11" rx="2.4"></rect><path d="M15 11l6-3.4v8.8L15 13z"></path></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 3.2c.7-.3 1.5 0 1.9.7l1.4 2.5c.4.7.2 1.5-.4 2l-1 .8c.9 2.1 2.5 3.7 4.6 4.6l.8-1c.5-.6 1.3-.8 2-.4l2.5 1.4c.7.4 1 1.2.7 1.9l-.7 1.7c-.3.8-1.2 1.3-2 1.1C11 19.2 4.8 13 3.7 5.9c-.1-.9.3-1.7 1.1-2z"></path></svg>
+                <svg width="5" height="18" viewBox="0 0 6 20" fill="currentColor"><circle cx="3" cy="3" r="1.9"></circle><circle cx="3" cy="10" r="1.9"></circle><circle cx="3" cy="17" r="1.9"></circle></svg>
+              </div>
+            </div>
+
+            <div ref="{{ p.scrollRef }}" style="flex: 1; min-height: 0; overflow-y: auto; padding: 13px 9px 10px; display: flex; flex-direction: column; gap: 7px; background-color: #EDE4DA; background-image: radial-gradient(rgba(120,100,78,0.055) 1px, transparent 1.2px), radial-gradient(rgba(120,100,78,0.045) 1px, transparent 1.2px); background-size: 26px 26px, 26px 26px; background-position: 0 0, 13px 13px;">
+              <div style="align-self: center; margin-bottom: 3px; padding: 5px 12px; border-radius: 8px; background: #F7EFC7; color: #6B6152; font: 500 11px/1.3 -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; box-shadow: 0 1px 1px rgba(0,0,0,0.06);">HOJE</div>
+
+              <sc-for list="{{ p.items }}" as="m" hint-placeholder-count="2">
+                <sc-if value="{{ m.isText }}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; justify-content: {{ m.align }};">
+                    <div style="position: relative; max-width: 80%; padding: 7px 9px 5px 10px; border-radius: 9px; background: {{ m.bg }}; box-shadow: 0 1px 1.5px rgba(0,0,0,0.13); animation: bubbleIn .34s cubic-bezier(.22,1,.36,1) both;">
+                      <sc-if value="{{ m.tailRight }}" hint-placeholder-val="{{ false }}">
+                        <div style="position: absolute; top: 0; right: -7px; width: 10px; height: 12px; background: #DCF8C6; clip-path: polygon(0 0, 100% 0, 0 100%);"></div>
+                      </sc-if>
+                      <sc-if value="{{ m.tailLeft }}" hint-placeholder-val="{{ true }}">
+                        <div style="position: absolute; top: 0; left: -7px; width: 10px; height: 12px; background: #FFFFFF; clip-path: polygon(100% 0, 100% 100%, 0 0);"></div>
+                      </sc-if>
+                      <div style="color: #111B21; font: 400 14.4px/1.42 -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; white-space: pre-wrap; text-wrap: pretty;">{{ m.text }}</div>
+                      <div style="display: flex; align-items: center; justify-content: flex-end; gap: 3px; margin-top: 2px;">
+                        <span style="color: {{ m.metaColor }}; font: 400 10.5px/1 -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;">{{ m.time }}</span>
+                        <sc-if value="{{ m.ticks }}" hint-placeholder-val="{{ false }}">
+                          <svg width="15" height="10" viewBox="0 0 18 12" fill="none" stroke="#34B7F1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6.6l3.2 3.2L10.4 2.6"></path><path d="M6.6 6.9l2.6 2.9L16 2.6"></path></svg>
+                        </sc-if>
+                      </div>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ m.isAudio }}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; justify-content: {{ m.align }};">
+                    <div style="position: relative; width: 74%; padding: 8px 9px 5px 9px; border-radius: 9px; background: {{ m.bg }}; box-shadow: 0 1px 1.5px rgba(0,0,0,0.13); animation: bubbleIn .34s cubic-bezier(.22,1,.36,1) both;">
+                      <sc-if value="{{ m.tailRight }}" hint-placeholder-val="{{ false }}">
+                        <div style="position: absolute; top: 0; right: -7px; width: 10px; height: 12px; background: #DCF8C6; clip-path: polygon(0 0, 100% 0, 0 100%);"></div>
+                      </sc-if>
+                      <sc-if value="{{ m.tailLeft }}" hint-placeholder-val="{{ false }}">
+                        <div style="position: absolute; top: 0; left: -7px; width: 10px; height: 12px; background: #FFFFFF; clip-path: polygon(100% 0, 100% 100%, 0 0);"></div>
+                      </sc-if>
+                      <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: {{ m.avatarBg }}; display: flex; align-items: center; justify-content: center;">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0013 0"></path><path d="M12 18v3.5"></path></svg>
+                        </div>
+                        <svg width="13" height="15" viewBox="0 0 12 14" fill="#4A5A62" style="flex: none;"><path d="M1 1l10 6-10 6z"></path></svg>
+                        <div style="flex: 1; min-width: 0;">{{ m.wave }}</div>
+                      </div>
+                      <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px; padding-left: 38px;">
+                        <span style="color: {{ m.metaColor }}; font: 400 10.5px/1 -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;">{{ m.duration }}</span>
+                        <span style="display: flex; align-items: center; gap: 3px; color: {{ m.metaColor }}; font: 400 10.5px/1 -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;">
+                          {{ m.time }}
+                          <sc-if value="{{ m.ticks }}" hint-placeholder-val="{{ false }}">
+                            <svg width="15" height="10" viewBox="0 0 18 12" fill="none" stroke="#34B7F1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6.6l3.2 3.2L10.4 2.6"></path><path d="M6.6 6.9l2.6 2.9L16 2.6"></path></svg>
+                          </sc-if>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ m.isCard }}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; justify-content: flex-start;">
+                    <div style="max-width: 84%; padding: 4px 4px 3px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 1px 1.5px rgba(0,0,0,0.13); animation: bubbleIn .38s cubic-bezier(.22,1,.36,1) both;">
+                      <img src="{{ m.image }}" alt="Foto do imóvel" style="display: block; width: 246px; height: 124px; border-radius: 6px; object-fit: cover; background: #D8D6D1;">
+                      <div style="text-align: right; padding: 3px 5px 0; color: #8A9299; font: 400 10.5px/1 -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;">{{ m.time }}</div>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ m.isSystem }}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; justify-content: center; margin: 5px 0 2px;">
+                    <div style="max-width: 82%; padding: 6px 13px; border-radius: 8px; background: #E4E4E2; color: #5B6469; text-align: center; font: 500 11.5px/1.4 -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; box-shadow: 0 1px 1px rgba(0,0,0,0.06); animation: bubbleIn .34s cubic-bezier(.22,1,.36,1) both;">{{ m.text }}</div>
+                  </div>
+                </sc-if>
+              </sc-for>
+
+              <sc-if value="{{ p.typing }}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; justify-content: flex-start;">
+                  <div style="display: flex; align-items: center; gap: 5px; padding: 12px 13px; border-radius: 9px; background: #FFFFFF; box-shadow: 0 1px 1.5px rgba(0,0,0,0.13); animation: bubbleIn .26s ease-out both;">
+                    <span style="width: 7px; height: 7px; border-radius: 50%; background: #93A0A7; animation: dotPulse 1.1s ease-in-out infinite;"></span>
+                    <span style="width: 7px; height: 7px; border-radius: 50%; background: #93A0A7; animation: dotPulse 1.1s ease-in-out .18s infinite;"></span>
+                    <span style="width: 7px; height: 7px; border-radius: 50%; background: #93A0A7; animation: dotPulse 1.1s ease-in-out .36s infinite;"></span>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+
+            <sc-if value="{{ p.recording }}" hint-placeholder-val="{{ false }}">
+              <div style="flex: none; padding: 8px 9px 13px; background: #EDE4DA; display: flex; align-items: center; gap: 9px;">
+                <div style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 1px 1.5px rgba(0,0,0,0.1);">
+                  <span style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #E5484D; animation: recPulse 1s ease-in-out infinite;"></span>
+                  <span style="flex: 1; color: #667781; font: 400 14px/1.2 -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;">Gravando áudio…</span>
+                  <span style="color: #9AA6AD; font: 400 12.5px/1.2 -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;">deslize para cancelar</span>
+                </div>
+                <div style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #0F8A7E; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px rgba(15,138,126,0.18);">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0013 0"></path><path d="M12 18v3.5"></path></svg>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ p.idleBar }}" hint-placeholder-val="{{ true }}">
+              <div style="flex: none; padding: 8px 9px 13px; background: #EDE4DA; display: flex; align-items: center; gap: 7px;">
+                <div style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 1px 1.5px rgba(0,0,0,0.1);">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8696A0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><path d="M20.5 11.5l-7.8 7.8a5 5 0 01-7-7L13 4.9a3.3 3.3 0 014.7 4.7l-7.4 7.4a1.7 1.7 0 01-2.4-2.4l6.8-6.8"></path></svg>
+                  <span style="flex: 1; color: #9AA6AD; font: 400 14.5px/1.2 -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;">Mensagem</span>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8696A0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none;"><rect x="3" y="7" width="14" height="10" rx="2.4"></rect><path d="M17 11l4-2.6v7.2L17 13z"></path></svg>
+                </div>
+                <div style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #0F8A7E; display: flex; align-items: center; justify-content: center;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0013 0"></path><path d="M12 18v3.5"></path></svg>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;speed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:1,&quot;min&quot;:0.5,&quot;max&quot;:2.5,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Animação&quot;},&quot;loop&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Animação&quot;}}">
+/* Tempos da animação (ms) — ajuste livremente */
+const T = {
+  START: 700,
+  PAUSE_CLIENT: 1500,
+  TYPING_SHORT: 1200,
+  TYPING_LONG: 1800,
+  AFTER_TYPING: 220,
+  BURST: 650,
+  RECORDING: 2200,     // barra "gravando áudio" antes de um áudio do cliente
+  AUDIO_PREP: 1600,    // pausa antes de um áudio da Lúcia
+  END_HOLD: 900,
+  RESTART: 3200        // espera antes de reiniciar (loop)
+};
+
+const CHAT_ALUGUEL = [
+  { who: 'client', time: '09:12', pause: T.START,
+    text: 'Oi, vi um anúncio de vocês. Ainda tem apartamento de 2 quartos disponível?' },
+  { who: 'lucia', time: '09:12', typing: T.TYPING_SHORT,
+    text: 'Oi, tudo bem? Eu sou a Lúcia, assistente virtual da Imobiliária Horizonte.' },
+  { who: 'lucia', time: '09:12', pause: T.BURST,
+    text: 'Temos sim unidades de 2 quartos disponíveis. Em qual região você procura e qual faixa de aluguel cabe no seu orçamento?' },
+  { who: 'client', time: '09:14', pause: T.PAUSE_CLIENT,
+    text: 'De preferência em Santa Cecília ou perto do metrô. Até R$ 2.800 de aluguel.' },
+  { who: 'lucia', time: '09:14', typing: T.TYPING_SHORT,
+    text: 'Ótimo, encontrei duas opções na nossa carteira dentro desse valor. Começo pela que fica a 400 m do metrô:' },
+  { who: 'card', time: '09:15', pause: T.BURST, image: '../assets/imovel-cozinha.jpg' },
+  { who: 'lucia', time: '09:15', pause: T.BURST,
+    text: 'Residencial Vista Cecília, em Santa Cecília: 68 m², 2 quartos e 1 vaga.' },
+  { who: 'lucia', time: '09:15', pause: T.BURST,
+    text: 'O aluguel é de R$ 2.600 por mês, mais R$ 480 de condomínio e IPTU de R$ 96. Fica em R$ 3.176 no total.' },
+  { who: 'client', time: '09:16', pause: T.PAUSE_CLIENT,
+    text: 'Gostei bastante desse. Consigo visitar no sábado?' },
+  { who: 'lucia', time: '09:16', typing: T.TYPING_SHORT,
+    text: 'Consigo sim. No sábado temos horários das 9h às 16h.' },
+  { who: 'lucia', time: '09:16', pause: T.BURST,
+    text: 'Me confirma seu nome completo e o melhor horário para você?' },
+  { who: 'client', time: '09:18', pause: T.PAUSE_CLIENT,
+    text: 'Marcelo Andrade. Pode ser às 10h30.' },
+  { who: 'lucia', time: '09:18', typing: T.TYPING_LONG,
+    text: 'Perfeito, Marcelo. Vou passar seu atendimento para o corretor responsável pelo imóvel — ele segue com você por aqui 🙂' }
+];
+
+const CHAT_COMPRA = [
+  { who: 'client', kind: 'audio', time: '09:13', duration: '0:14', recording: T.RECORDING, seed: 3 },
+  { who: 'lucia', time: '09:13', typing: T.TYPING_SHORT,
+    text: 'Oi, Renata! Sou a Lúcia, assistente virtual da Imobiliária Horizonte. Ouvi seu áudio.' },
+  { who: 'lucia', time: '09:14', pause: T.BURST,
+    text: 'Para compra na orla, hoje tenho três apartamentos de frente para o mar entre R$ 690 mil e R$ 950 mil.' },
+  { who: 'client', kind: 'audio', time: '09:15', duration: '0:11', recording: T.RECORDING, seed: 11 },
+  { who: 'lucia', time: '09:15', typing: T.TYPING_SHORT,
+    text: 'Entendi: até R$ 800 mil, com vaga e a menos de uma quadra da praia. Esse é o que mais se encaixa:' },
+  { who: 'card', time: '09:16', pause: T.BURST, image: '../assets/imovel-varanda.jpg' },
+  { who: 'lucia', time: '09:16', pause: T.BURST,
+    text: 'Edifício Costa Azul, Praia do Pinho: 74 m², 2 quartos com suíte, varanda com vista para o mar e 1 vaga coberta.' },
+  { who: 'lucia', time: '09:16', pause: T.BURST,
+    text: 'O valor de venda é R$ 780 mil, com condomínio de R$ 640 e IPTU anual de R$ 1.900. Aceita financiamento e FGTS.' },
+  { who: 'client', kind: 'audio', time: '09:18', duration: '0:08', recording: T.RECORDING, seed: 5 },
+  { who: 'lucia', time: '09:18', typing: T.TYPING_LONG,
+    text: 'Perfeito, Renata. Vou passar seu atendimento para o corretor responsável pelo imóvel — ele segue com você por aqui 🙂' }
+];
+
+const CHAT_STUDIO = [
+  { who: 'client', time: '09:20', pause: T.START,
+    text: 'Boa tarde! Vocês têm studio mobiliado para alugar perto da faculdade?' },
+  { who: 'lucia', time: '09:20', typing: T.TYPING_SHORT,
+    text: 'Boa tarde! Sou a Lúcia, assistente virtual da Imobiliária Horizonte.' },
+  { who: 'lucia', time: '09:20', pause: T.BURST,
+    text: 'Temos studios mobiliados a poucos minutos do campus. Você precisa para quando e aceita contrato de 12 meses?' },
+  { who: 'client', time: '09:21', pause: T.PAUSE_CLIENT,
+    text: 'Preciso para março, contrato de 12 meses tudo bem. Tenho um gato, é permitido?' },
+  { who: 'lucia', time: '09:22', typing: T.TYPING_SHORT,
+    text: 'Sim, o condomínio aceita animais de pequeno porte. Este studio está livre a partir de 1º de março:' },
+  { who: 'card', time: '09:22', pause: T.BURST, image: '../assets/imovel-studio.jpg' },
+  { who: 'lucia', time: '09:22', pause: T.BURST,
+    text: 'Studio Universitário Vila Mariana: 28 m², mobiliado, portaria 24h e 700 m do campus.' },
+  { who: 'lucia', time: '09:23', pause: T.BURST,
+    text: 'O aluguel é de R$ 1.750 por mês, com condomínio, água, internet e IPTU já inclusos no valor.' },
+  { who: 'client', time: '09:24', pause: T.PAUSE_CLIENT,
+    text: 'Ficou dentro do que eu esperava. Como faço para reservar?' },
+  { who: 'lucia', time: '09:24', typing: T.TYPING_LONG,
+    text: 'Perfeito. Vou passar seu atendimento para o corretor responsável pelo imóvel — ele segue com você por aqui 🙂' }
+];
+
+const PHONES = [
+  { id: 'aluguel', label: 'Aluguel — 2 quartos', caption: 'Cliente 1 · aluguel por texto', script: CHAT_ALUGUEL },
+  { id: 'compra', label: 'Compra — pé na areia', caption: 'Cliente 2 · compra por áudio', script: CHAT_COMPRA },
+  { id: 'studio', label: 'Studio mobiliado', caption: 'Cliente 3 · studio universitário', script: CHAT_STUDIO }
+];
+
+const ORBIT_RADIUS = 196;  // raio do círculo (px)
+const BACK_SCALE = 0.58;   // escala dos telefones ao fundo
+const ROTATE_MS = 5000;    // troca de telefone a cada 5 s
+
+function waveBars(seed, color, playedColor) {
+  const bars = [];
+  let s = seed * 9301 + 49297;
+  for (let i = 0; i < 26; i++) {
+    s = (s * 9301 + 49297) % 233280;
+    const h = 4 + (s / 233280) * 13;
+    bars.push(React.createElement('span', {
+      key: i,
+      style: {
+        width: '2px', height: h.toFixed(1) + 'px', borderRadius: '2px',
+        background: i < 6 ? playedColor : color, flex: 'none'
+      }
+    }));
+  }
+  return React.createElement('span', {
+    style: { display: 'flex', alignItems: 'center', gap: '2px', height: '18px', overflow: 'hidden' }
+  }, bars);
+}
+
+class Component extends DCLogic {
+  state = {
+    front: 0,
+    items: { aluguel: [], compra: [], studio: [] },
+    typing: { aluguel: false, compra: false, studio: false },
+    recording: { aluguel: false, compra: false, studio: false }
+  };
+  refs2 = { aluguel: React.createRef(), compra: React.createRef(), studio: React.createRef() };
+  tokens = { aluguel: 0, compra: 0, studio: 0 };
+  stageRef = React.createRef();
+
+  componentDidMount() {
+    PHONES.forEach(p => this.run(p.id));
+    this.rotator = setInterval(() => {
+      this.setState(s => ({ front: (s.front + 1) % PHONES.length }));
+    }, ROTATE_MS);
+  }
+
+  componentWillUnmount() {
+    PHONES.forEach(p => this.tokens[p.id]++);
+    clearInterval(this.rotator);
+  }
+
+  componentDidUpdate() {
+    PHONES.forEach(p => {
+      const el = this.refs2[p.id].current;
+      if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    });
+  }
+
+  get speed() { return Math.max(0.25, this.props.speed ?? 1); }
+  wait(ms) { return new Promise(r => setTimeout(r, ms / this.speed)); }
+
+  patch(key, id, value) {
+    this.setState(s => ({ [key]: { ...s[key], [id]: value } }));
+  }
+
+  async run(id) {
+    const script = PHONES.find(p => p.id === id).script;
+    const token = ++this.tokens[id];
+    const alive = () => token === this.tokens[id];
+    this.setState(s => ({
+      items: { ...s.items, [id]: [] },
+      typing: { ...s.typing, [id]: false },
+      recording: { ...s.recording, [id]: false }
+    }));
+    for (const step of script) {
+      if (step.recording) {
+        await this.wait(T.BURST);
+        if (!alive()) return;
+        this.patch('recording', id, true);
+        await this.wait(step.recording);
+        if (!alive()) return;
+        this.patch('recording', id, false);
+        await this.wait(T.AFTER_TYPING);
+      } else if (step.typing) {
+        await this.wait(T.BURST);
+        if (!alive()) return;
+        this.patch('typing', id, true);
+        await this.wait(step.typing);
+        if (!alive()) return;
+        this.patch('typing', id, false);
+        await this.wait(T.AFTER_TYPING);
+      } else {
+        await this.wait(step.pause ?? T.PAUSE_CLIENT);
+      }
+      if (!alive()) return;
+      this.setState(s => ({ items: { ...s.items, [id]: [...s.items[id], step] } }));
+    }
+    await this.wait(T.RESTART);
+    if (alive()) this.run(id);
+  }
+
+  renderVals() {
+    const front = this.state.front;
+    const phones = PHONES.map((p, i) => {
+      const raw = this.state.items[p.id];
+      const step = 2 * Math.PI / PHONES.length;
+      const angle = (i - front) * step;
+      const x = Math.sin(angle) * ORBIT_RADIUS;
+      const depth = (Math.cos(angle) + 1) / 2;             // 1 na frente, 0 atrás
+      const scale = BACK_SCALE + (1 - BACK_SCALE) * depth;
+      const y = (1 - depth) * 54;
+      const isFront = Math.abs(angle) < 0.01;
+      const dim = !isFront;
+      const items = raw.map((m, i) => {
+        const prev = raw[i - 1];
+        const client = m.who === 'client';
+        const tail = !prev || prev.who !== m.who;
+        return {
+          text: m.text,
+          time: m.time,
+          duration: m.duration,
+          image: m.image || '../assets/imovel-cozinha.jpg',
+          isText: (m.kind || 'text') === 'text' && (client || m.who === 'lucia'),
+          isAudio: m.kind === 'audio',
+          isCard: m.who === 'card',
+          isSystem: m.who === 'system',
+          align: client ? 'flex-end' : 'flex-start',
+          bg: client ? '#DCF8C6' : '#FFFFFF',
+          metaColor: client ? '#6D8073' : '#8A9299',
+          avatarBg: client ? '#4FA88B' : '#8696A0',
+          ticks: client,
+          tailRight: client && tail,
+          tailLeft: !client && tail,
+          wave: m.kind === 'audio'
+            ? waveBars(m.seed || 1, client ? '#9EC6A8' : '#C6CFD3', client ? '#4A7A5C' : '#34B7F1')
+            : null
+        };
+      });
+      const recording = this.state.recording[p.id];
+      return {
+        caption: p.caption,
+        items,
+        typing: this.state.typing[p.id],
+        recording,
+        idleBar: !recording,
+        status: this.state.typing[p.id] ? 'digitando…' : 'online',
+        scrollRef: this.refs2[p.id],
+        opacity: isFront ? 1 : 0.55,
+        captionOpacity: isFront ? 1 : 0,
+        filter: isFront ? 'none' : 'saturate(0.55) blur(1.4px)',
+        transform: 'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0) scale(' + scale.toFixed(3) + ')',
+        z: Math.round(depth * 100)
+      };
+    });
+
+    return { phones, stageRef: this.stageRef };
+  }
+}
+</script>
+</body>
+</html>
