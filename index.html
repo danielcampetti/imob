@@ -25,6 +25,7 @@
 <script src="_ds/nocturne-09543a8c-517d-45fa-b365-cea617932c68/_ds_bundle.js"></script>
 <script src="./image-slot.js"></script>
 <script src="./funil-vazando.js"></script>
+<script src="./como-funciona.js"></script>
 <style>
   @keyframes bubbleIn { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
   @keyframes dotPulse { 0%,60%,100% { opacity: .25 } 30% { opacity: 1 } }
@@ -98,6 +99,135 @@
   }
   @media (max-width: 560px) {
     .calc-out { grid-template-columns: 1fr !important }
+  }
+
+  /* ---- Como funciona: a linha do tempo animada ----
+     Portado de "Como Funciona/Como Funciona - ImobiAtende.dc.html". No
+     artboard a cena inteira mora num palco fixo de 1920x1080 que e reduzido
+     por escala — o que, na largura de um celular, deixaria o texto das
+     etapas com ~4px. Aqui a mesma coreografia roda sobre o texto real da
+     pagina, em grade fluida. Os tempos continuam sendo as mesmas fracoes da
+     duracao total (--cf-L) usadas no artboard, entao mexer em --cf-L acelera
+     ou desacelera a cena inteira sem tirar nada do lugar. */
+  .cf {
+    --cf-L: 18s;
+    --cf-gap: 26px;
+    --cf-ac: var(--color-accent-400);
+    --cf-edge: color-mix(in srgb, var(--color-accent-200) 22%, transparent);
+    --cf-halo: 0 0 0 5px color-mix(in srgb, var(--color-accent) 14%, transparent), 0 0 16px color-mix(in srgb, var(--color-accent) 50%, transparent);
+    --cf-pulse: 0 0 24px color-mix(in srgb, var(--color-accent) 26%, transparent);
+    --cf-fim: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  }
+  .cf-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cf-gap) }
+  .cf-step { display: flex; flex-direction: column }
+
+  /* A conversa que corre acima da trilha. A bolha fica no fluxo, alinhada
+     embaixo, para a caixa ter altura propria quando a grade vira uma coluna
+     so; o "digitando" e que e absoluto, sobreposto a ela. */
+  .cf-chat { position: relative; display: flex; align-items: flex-end; min-height: 112px }
+  .cf-bubble, .cf-typing {
+    padding: 10px 13px; border-radius: 12px 12px 12px 4px;
+    box-shadow: 0 8px 22px rgba(8, 6, 24, 0.42);
+  }
+  .cf-bubble { width: fit-content; max-width: 100%; font-size: 13.2px; line-height: 1.45; text-wrap: pretty }
+  .cf-typing { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 5px; padding: 13px; opacity: 0 }
+  .cf-typing span { width: 6px; height: 6px; border-radius: 50%; background: currentColor }
+  .cf-typing span:nth-child(2) { opacity: 0.7 }
+  .cf-typing span:nth-child(3) { opacity: 0.45 }
+  .cf-cliente { background: #2d4a42; border: 1px solid #3e5f55; color: var(--color-neutral-200) }
+  .cf-bot { background: #2a2660; border: 1px solid var(--color-accent-700); color: var(--color-accent-100) }
+
+  /* A trilha: o ponto da etapa e o trecho de linha ate o ponto seguinte. A
+     margem negativa faz o trecho atravessar o vao da grade, para a linha
+     chegar inteira no proximo ponto em vez de parar na borda da coluna. */
+  .cf-rail { display: flex; align-items: center; height: 12px; margin: 20px 0 18px }
+  .cf-dot {
+    position: relative; flex: none; width: 11px; height: 11px; border-radius: 50%;
+    border: 2px solid var(--cf-ac); background: var(--cf-ac); box-shadow: var(--cf-halo);
+  }
+  .cf-ring { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--color-accent-300); opacity: 0 }
+  .cf-line {
+    position: relative; flex: 1; height: 2px; border-radius: 2px; margin-left: 7px;
+    margin-right: calc(-1 * var(--cf-gap)); background: var(--cf-edge); transform-origin: left center;
+  }
+  .cf-step:last-child .cf-line { margin-right: 0 }
+  .cf-line::after {
+    content: ""; position: absolute; inset: -5px 0; border-radius: 6px; opacity: 0; filter: blur(1.5px);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent-200) 60%, transparent), transparent);
+    background-size: 42% 100%; background-repeat: no-repeat; background-position: -60% 0;
+  }
+
+  .cf-label { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 8px }
+  .cf-text { font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty }
+
+  .cf-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cf-gap); margin-top: 72px }
+  .cf-card { background: color-mix(in srgb, var(--color-bg) 55%, transparent); padding: 18px; border: 1px solid var(--cf-edge) }
+  .cf-card-fim { border-color: var(--cf-fim); box-shadow: 0 0 26px color-mix(in srgb, var(--color-accent) 16%, transparent) }
+
+  /* Os tempos do artboard, etapa por etapa, como fracao de --cf-L. */
+  .cf-step:nth-child(1), .cf-cards > :nth-child(1) { --cf-t-ponto: 0.11111; --cf-t-digita: 0.11111; --cf-t-bolha: 0.15833; --cf-t-linha: 0.07778; --cf-t-brilho: 0.52778; --cf-t-cartao: 0.40000 }
+  .cf-step:nth-child(2), .cf-cards > :nth-child(2) { --cf-t-ponto: 0.18889; --cf-t-digita: 0.21667; --cf-t-bolha: 0.26389; --cf-t-linha: 0.11250; --cf-t-brilho: 0.59028; --cf-t-cartao: 0.40667 }
+  .cf-step:nth-child(3), .cf-cards > :nth-child(3) { --cf-t-ponto: 0.27778; --cf-t-digita: 0.30556; --cf-t-bolha: 0.35278; --cf-t-linha: 0.14722; --cf-t-brilho: 0.65278; --cf-t-cartao: 0.41333 }
+  .cf-step:nth-child(4), .cf-cards > :nth-child(4) { --cf-t-ponto: 0.36667; --cf-t-digita: 0.39444; --cf-t-bolha: 0.44167; --cf-t-linha: 0.18194; --cf-t-brilho: 0.71528; --cf-t-cartao: 0.42000 }
+
+  /* Fora de .is-live tudo ja esta no estado final: sem JS, ou com movimento
+     reduzido, a secao aparece pronta em vez de vazia. */
+  .cf.is-live .cf-line { animation: cf-linha calc(var(--cf-L) * 0.0347) linear calc(var(--cf-L) * var(--cf-t-linha)) both }
+  .cf.is-live .cf-line::after { animation: cf-brilho calc(var(--cf-L) * 0.0625) cubic-bezier(0.45, 0, 0.55, 1) calc(var(--cf-L) * var(--cf-t-brilho)) both }
+  .cf.is-live .cf-dot { animation: cf-ponto calc(var(--cf-L) * 0.0278) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--cf-L) * var(--cf-t-ponto)) both }
+  .cf.is-live .cf-ring { animation: cf-anel calc(var(--cf-L) * 0.0556) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--cf-L) * var(--cf-t-ponto)) both }
+  .cf.is-live .cf-copy { animation: cf-sobe calc(var(--cf-L) * 0.0389) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--cf-L) * var(--cf-t-ponto)) both }
+  .cf.is-live .cf-typing { animation: cf-digita calc(var(--cf-L) * 0.0528) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--cf-L) * var(--cf-t-digita)) both }
+  .cf.is-live .cf-bubble { animation: cf-bolha calc(var(--cf-L) * 0.025) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--cf-L) * var(--cf-t-bolha)) both }
+  .cf.is-live .cf-card { animation: cf-cartao calc(var(--cf-L) * 0.0611) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--cf-L) * var(--cf-t-cartao)) both }
+  .cf.is-live .cf-card-fim { animation: cf-selo calc(var(--cf-L) * 0.1244) cubic-bezier(0.16, 1, 0.3, 1) calc(var(--cf-L) * var(--cf-t-cartao)) both }
+
+  @keyframes cf-linha { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+  @keyframes cf-brilho {
+    0% { opacity: 0; background-position: -60% 0 }
+    14%, 86% { opacity: 0.9 }
+    100% { opacity: 0; background-position: 160% 0 }
+  }
+  @keyframes cf-ponto {
+    from { opacity: 0.45; background-color: transparent; border-color: color-mix(in srgb, var(--color-accent-200) 26%, transparent); box-shadow: none }
+    to { opacity: 1; background-color: var(--cf-ac); border-color: var(--cf-ac); box-shadow: var(--cf-halo) }
+  }
+  @keyframes cf-anel {
+    0% { opacity: 0; transform: scale(0.5) }
+    25% { opacity: 0.5; transform: scale(1.05) }
+    100% { opacity: 0; transform: scale(2.5) }
+  }
+  @keyframes cf-sobe { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+  @keyframes cf-digita {
+    0% { opacity: 0; transform: translateY(6px) scale(0.92) }
+    32%, 74% { opacity: 1; transform: none }
+    100% { opacity: 0; transform: scale(0.92) }
+  }
+  @keyframes cf-bolha { from { opacity: 0; transform: translateY(10px) scale(0.95) } to { opacity: 1; transform: none } }
+  @keyframes cf-cartao {
+    0%, 100% { border-color: var(--cf-edge); box-shadow: none }
+    35% { border-color: var(--cf-ac); box-shadow: var(--cf-pulse) }
+  }
+  @keyframes cf-selo {
+    0% { border-color: var(--cf-edge); box-shadow: none }
+    31% { border-color: var(--cf-ac); box-shadow: var(--cf-pulse) }
+    49% { border-color: var(--cf-edge); box-shadow: none }
+    100% { border-color: var(--cf-fim); box-shadow: 0 0 26px color-mix(in srgb, var(--color-accent) 16%, transparent) }
+  }
+
+  @media (max-width: 900px) {
+    .cf-steps, .cf-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 32px !important }
+    .cf-cards { margin-top: 48px }
+    .cf-step:nth-child(2n) .cf-line { margin-right: 0 }
+  }
+  @media (max-width: 620px) {
+    .cf-steps, .cf-cards { grid-template-columns: 1fr !important; gap: 28px !important }
+    .cf-step .cf-line { margin-right: 0 }
+    .cf-chat { min-height: 0 }
+    .cf-rail { margin: 16px 0 14px }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cf.is-live *, .cf.is-live .cf-line::after { animation: none !important }
   }
 </style>
 </helmet>
@@ -182,55 +312,84 @@
     <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px">
       <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 18px">Como funciona</div>
       <h2 style="font-size: 36px; max-width: 24ch; margin: 0 0 56px; letter-spacing: -0.025em">Quatro etapas entre a mensagem e o corretor.</h2>
-      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px">
-        <div>
-          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px">
-            <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent-300); flex: none"></span>
-            <span style="height: 1px; flex: 1; background: color-mix(in srgb, var(--color-accent-200) 45%, transparent)"></span>
+
+      <div class="cf">
+        <div class="cf-steps">
+          <div class="cf-step">
+            <div class="cf-chat">
+              <div class="cf-typing cf-cliente" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="cf-bubble cf-cliente">Olá, vocês têm apto de 1 quarto?</div>
+            </div>
+            <div class="cf-rail" aria-hidden="true">
+              <span class="cf-dot"><span class="cf-ring"></span></span>
+              <span class="cf-line"></span>
+            </div>
+            <div class="cf-copy">
+              <div class="cf-label">Etapa 1</div>
+              <p class="cf-text">Cliente chama no WhatsApp da imobiliária, a qualquer hora.</p>
+            </div>
           </div>
-          <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 8px">Etapa 1</div>
-          <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">Cliente chama no WhatsApp da imobiliária, a qualquer hora.</p>
-        </div>
-        <div>
-          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px">
-            <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent-300); flex: none"></span>
-            <span style="height: 1px; flex: 1; background: color-mix(in srgb, var(--color-accent-200) 45%, transparent)"></span>
+          <div class="cf-step">
+            <div class="cf-chat">
+              <div class="cf-typing cf-bot" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="cf-bubble cf-bot">Temos vários aptos de 1 quarto. Você tem preferência de bairro?</div>
+            </div>
+            <div class="cf-rail" aria-hidden="true">
+              <span class="cf-dot"><span class="cf-ring"></span></span>
+              <span class="cf-line"></span>
+            </div>
+            <div class="cf-copy">
+              <div class="cf-label">Etapa 2</div>
+              <p class="cf-text">O assistente responde na hora: tira dúvidas e consulta a carteira de imóveis em tempo real.</p>
+            </div>
           </div>
-          <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 8px">Etapa 2</div>
-          <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">O assistente responde na hora: tira dúvidas e consulta a carteira de imóveis em tempo real.</p>
-        </div>
-        <div>
-          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px">
-            <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent-300); flex: none"></span>
-            <span style="height: 1px; flex: 1; background: color-mix(in srgb, var(--color-accent-200) 45%, transparent)"></span>
+          <div class="cf-step">
+            <div class="cf-chat">
+              <div class="cf-typing cf-cliente" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="cf-bubble cf-cliente">Gostei deste de 90 m², pode agendar uma visita?</div>
+            </div>
+            <div class="cf-rail" aria-hidden="true">
+              <span class="cf-dot"><span class="cf-ring"></span></span>
+              <span class="cf-line"></span>
+            </div>
+            <div class="cf-copy">
+              <div class="cf-label">Etapa 3</div>
+              <p class="cf-text">Identifica o que o cliente procura, orçamento e intenção de compra.</p>
+            </div>
           </div>
-          <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 8px">Etapa 3</div>
-          <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">Identifica o que o cliente procura, orçamento e intenção de compra.</p>
-        </div>
-        <div>
-          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px">
-            <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent-300); flex: none"></span>
+          <div class="cf-step">
+            <div class="cf-chat">
+              <div class="cf-typing cf-bot" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="cf-bubble cf-bot">Cliente André, interessado na visita do apto de 90 m² da Avenida Brasil, código 8765</div>
+            </div>
+            <div class="cf-rail" aria-hidden="true">
+              <span class="cf-dot"><span class="cf-ring"></span></span>
+              <span class="cf-line"></span>
+            </div>
+            <div class="cf-copy">
+              <div class="cf-label">Etapa 4</div>
+              <p class="cf-text">Passa ao corretor só os contatos qualificados, com o resumo da conversa.</p>
+            </div>
           </div>
-          <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 8px">Etapa 4</div>
-          <p style="font-size: 15px; line-height: 1.55; margin: 0; text-wrap: pretty">Passa ao corretor só os contatos qualificados, com o resumo da conversa.</p>
         </div>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; margin-top: 72px">
-        <div class="card" style="background: color-mix(in srgb, var(--color-bg) 55%, transparent); padding: 18px">
-          <div class="card-title" style="color: var(--color-text)">Atendimento 24/7</div>
-          <p class="card-body" style="font-size: 13.5px">Nenhum lead fica sem resposta, nem de madrugada.</p>
-        </div>
-        <div class="card" style="background: color-mix(in srgb, var(--color-bg) 55%, transparent); padding: 18px">
-          <div class="card-title" style="color: var(--color-text)">Resposta imediata</div>
-          <p class="card-body" style="font-size: 13.5px">O cliente é atendido em segundos, antes de procurar outra imobiliária.</p>
-        </div>
-        <div class="card" style="background: color-mix(in srgb, var(--color-bg) 55%, transparent); padding: 18px">
-          <div class="card-title" style="color: var(--color-text)">Corretor focado em quem compra</div>
-          <p class="card-body" style="font-size: 13.5px">A equipe recebe apenas contatos com real intenção de compra.</p>
-        </div>
-        <div class="card" style="background: color-mix(in srgb, var(--color-bg) 55%, transparent); padding: 18px">
-          <div class="card-title" style="color: var(--color-text)">Integração com a carteira</div>
-          <p class="card-body" style="font-size: 13.5px">Preço, metragem e disponibilidade direto do seu sistema.</p>
+
+        <div class="cf-cards">
+          <div class="card cf-card">
+            <div class="card-title" style="color: var(--color-text)">Atendimento 24/7</div>
+            <p class="card-body" style="font-size: 13.5px">Nenhum lead fica sem resposta, nem de madrugada.</p>
+          </div>
+          <div class="card cf-card">
+            <div class="card-title" style="color: var(--color-text)">Resposta imediata</div>
+            <p class="card-body" style="font-size: 13.5px">O cliente é atendido em segundos, antes de procurar outra imobiliária.</p>
+          </div>
+          <div class="card cf-card">
+            <div class="card-title" style="color: var(--color-text)">Corretor focado em quem compra</div>
+            <p class="card-body" style="font-size: 13.5px">A equipe recebe apenas contatos com real intenção de compra.</p>
+          </div>
+          <div class="card cf-card cf-card-fim">
+            <div class="card-title" style="color: var(--color-text)">Integração com a carteira</div>
+            <p class="card-body" style="font-size: 13.5px">Preço, metragem e disponibilidade direto do seu sistema.</p>
+          </div>
         </div>
       </div>
     </div>
