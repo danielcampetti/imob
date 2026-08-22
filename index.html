@@ -308,6 +308,90 @@
     </div>
   </section>
 
+  <section id="calculadora" style="max-width: 1180px; margin: 0 auto; padding: 96px 32px">
+    <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">A conta</div>
+    <h2 style="font-size: 36px; max-width: 24ch; margin: 0 0 12px; letter-spacing: -0.025em">Quanto a sua imobiliária perde por mês em leads sem resposta.</h2>
+    <p style="max-width: 52ch; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 48px">Coloque os seus números. A conta é refeita a cada ajuste e soma a comissão do corretor à da imobiliária.</p>
+
+    <div class="calc-grid">
+
+      <div>
+        <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 26px">Seus números</div>
+        <div style="display: flex; flex-direction: column; gap: 26px">
+
+          <label style="display: block">
+            <span style="display: block; font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 8px">Clientes que chamam por mês</span>
+            <input class="input calc-num" type="number" min="0" step="1" value="{{ clientes }}" onChange="{{ onClientes }}" style="max-width: 300px; min-height: 46px; padding: 10px 14px; font-family: var(--font-heading); font-size: 17px; font-variant-numeric: tabular-nums" />
+          </label>
+
+          <label style="display: block">
+            <span style="display: block; font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 8px">Valor do imóvel (ticket médio)</span>
+            <div style="position: relative; max-width: 300px">
+              <span style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; color: color-mix(in srgb, var(--color-text) 50%, transparent); pointer-events: none">R$</span>
+              <input class="input" type="text" inputMode="numeric" value="{{ imovelTexto }}" onChange="{{ onImovel }}" style="min-height: 46px; padding: 10px 14px 10px 42px; font-family: var(--font-heading); font-size: 17px; font-variant-numeric: tabular-nums" />
+            </div>
+          </label>
+
+          <div style="height: 1px; background: var(--color-divider); margin: 2px 0"></div>
+
+          <sc-for list="{{ percentuais }}" as="p" hint-placeholder-count="4">
+            <div>
+              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px">
+                <span style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); text-wrap: pretty">{{ p.label }}</span>
+                <div style="display: flex; align-items: baseline; gap: 4px; flex: none">
+                  <input class="input calc-num" type="number" min="0" max="100" step="0.1" value="{{ p.value }}" onChange="{{ p.onChange }}" aria-label="{{ p.label }}" style="width: 76px; min-height: 32px; padding: 4px 8px; text-align: right; font-family: var(--font-heading); font-size: 15px; font-variant-numeric: tabular-nums" />
+                  <span style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 50%, transparent)">%</span>
+                </div>
+              </div>
+              <input class="calc-range" type="range" min="0" max="100" step="0.1" value="{{ p.value }}" onChange="{{ p.onChange }}" tabindex="-1" aria-hidden="true" />
+            </div>
+          </sc-for>
+
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 26px">O que isso significa por mês</div>
+
+        <div class="calc-out" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--color-divider); border-radius: var(--radius-md); overflow: hidden">
+          <div style="background: var(--color-surface); padding: 20px">
+            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Leads perdidos</div>
+            <div style="font-family: var(--font-heading); font-size: 26px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{ leadsPerdidos }}</div>
+          </div>
+          <div style="background: var(--color-surface); padding: 20px">
+            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Vendas perdidas</div>
+            <div style="font-family: var(--font-heading); font-size: 26px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{ vendasPerdidas }}</div>
+          </div>
+          <div style="background: var(--color-surface); padding: 20px">
+            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Comissão do corretor</div>
+            <div class="calc-loss" style="font-family: var(--font-heading); font-size: 21px; letter-spacing: -0.02em">{{ comissaoCorretor }}</div>
+          </div>
+          <div style="background: var(--color-surface); padding: 20px">
+            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Comissão da imobiliária</div>
+            <div class="calc-loss" style="font-family: var(--font-heading); font-size: 21px; letter-spacing: -0.02em">{{ comissaoImobiliaria }}</div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 24px 2px; border-bottom: 1px solid var(--color-divider)">
+          <div style="font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 70%, transparent)">Prejuízo no mês</div>
+          <div class="calc-loss" style="font-family: var(--font-heading); font-size: 27px; letter-spacing: -0.025em; white-space: nowrap">{{ prejuizoMes }}</div>
+        </div>
+
+        <div style="margin-top: 26px; background: var(--color-surface); border-radius: var(--radius-md); overflow: hidden">
+          <div style="height: 3px; background: var(--color-accent-500)"></div>
+          <div style="padding: 30px 28px 32px">
+            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 6px">Prejuízo projetado</div>
+            <div style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">em 12 meses</div>
+            <div class="calc-loss" style="margin-top: 18px; font-family: var(--font-heading); font-size: clamp(30px, 4.4vw, 44px); line-height: 1.06; letter-spacing: -0.035em">{{ prejuizoAno }}</div>
+            <div style="height: 1px; background: var(--color-divider); margin: 26px 0 18px"></div>
+            <p style="margin: 0; font-size: 13.5px; line-height: 1.55; color: color-mix(in srgb, var(--color-text) 65%, transparent); text-wrap: pretty">{{ resumo }}</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <section id="funciona" style="background: linear-gradient(180deg, var(--color-section) 0%, color-mix(in srgb, var(--color-section) 78%, var(--color-bg)) 100%); padding: 88px 0">
     <div style="max-width: 1180px; margin: 0 auto; padding: 0 32px">
       <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 18px">Como funciona</div>
@@ -392,90 +476,6 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="calculadora" style="max-width: 1180px; margin: 0 auto; padding: 96px 32px">
-    <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">A conta</div>
-    <h2 style="font-size: 36px; max-width: 24ch; margin: 0 0 12px; letter-spacing: -0.025em">Quanto a sua imobiliária perde por mês em leads sem resposta.</h2>
-    <p style="max-width: 52ch; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 48px">Coloque os seus números. A conta é refeita a cada ajuste e soma a comissão do corretor à da imobiliária.</p>
-
-    <div class="calc-grid">
-
-      <div>
-        <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 26px">Seus números</div>
-        <div style="display: flex; flex-direction: column; gap: 26px">
-
-          <label style="display: block">
-            <span style="display: block; font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 8px">Clientes que chamam por mês</span>
-            <input class="input calc-num" type="number" min="0" step="1" value="{{ clientes }}" onChange="{{ onClientes }}" style="max-width: 300px; min-height: 46px; padding: 10px 14px; font-family: var(--font-heading); font-size: 17px; font-variant-numeric: tabular-nums" />
-          </label>
-
-          <label style="display: block">
-            <span style="display: block; font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin-bottom: 8px">Valor do imóvel (ticket médio)</span>
-            <div style="position: relative; max-width: 300px">
-              <span style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; color: color-mix(in srgb, var(--color-text) 50%, transparent); pointer-events: none">R$</span>
-              <input class="input" type="text" inputMode="numeric" value="{{ imovelTexto }}" onChange="{{ onImovel }}" style="min-height: 46px; padding: 10px 14px 10px 42px; font-family: var(--font-heading); font-size: 17px; font-variant-numeric: tabular-nums" />
-            </div>
-          </label>
-
-          <div style="height: 1px; background: var(--color-divider); margin: 2px 0"></div>
-
-          <sc-for list="{{ percentuais }}" as="p" hint-placeholder-count="4">
-            <div>
-              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px">
-                <span style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 70%, transparent); text-wrap: pretty">{{ p.label }}</span>
-                <div style="display: flex; align-items: baseline; gap: 4px; flex: none">
-                  <input class="input calc-num" type="number" min="0" max="100" step="0.1" value="{{ p.value }}" onChange="{{ p.onChange }}" aria-label="{{ p.label }}" style="width: 76px; min-height: 32px; padding: 4px 8px; text-align: right; font-family: var(--font-heading); font-size: 15px; font-variant-numeric: tabular-nums" />
-                  <span style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 50%, transparent)">%</span>
-                </div>
-              </div>
-              <input class="calc-range" type="range" min="0" max="100" step="0.1" value="{{ p.value }}" onChange="{{ p.onChange }}" tabindex="-1" aria-hidden="true" />
-            </div>
-          </sc-for>
-
-        </div>
-      </div>
-
-      <div>
-        <div style="font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-accent-200); margin-bottom: 26px">O que isso significa por mês</div>
-
-        <div class="calc-out" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--color-divider); border-radius: var(--radius-md); overflow: hidden">
-          <div style="background: var(--color-surface); padding: 20px">
-            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Leads perdidos</div>
-            <div style="font-family: var(--font-heading); font-size: 26px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{ leadsPerdidos }}</div>
-          </div>
-          <div style="background: var(--color-surface); padding: 20px">
-            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Vendas perdidas</div>
-            <div style="font-family: var(--font-heading); font-size: 26px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{ vendasPerdidas }}</div>
-          </div>
-          <div style="background: var(--color-surface); padding: 20px">
-            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Comissão do corretor</div>
-            <div class="calc-loss" style="font-family: var(--font-heading); font-size: 21px; letter-spacing: -0.02em">{{ comissaoCorretor }}</div>
-          </div>
-          <div style="background: var(--color-surface); padding: 20px">
-            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 8px">Comissão da imobiliária</div>
-            <div class="calc-loss" style="font-family: var(--font-heading); font-size: 21px; letter-spacing: -0.02em">{{ comissaoImobiliaria }}</div>
-          </div>
-        </div>
-
-        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 24px 2px; border-bottom: 1px solid var(--color-divider)">
-          <div style="font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 70%, transparent)">Prejuízo no mês</div>
-          <div class="calc-loss" style="font-family: var(--font-heading); font-size: 27px; letter-spacing: -0.025em; white-space: nowrap">{{ prejuizoMes }}</div>
-        </div>
-
-        <div style="margin-top: 26px; background: var(--color-surface); border-radius: var(--radius-md); overflow: hidden">
-          <div style="height: 3px; background: var(--color-accent-500)"></div>
-          <div style="padding: 30px 28px 32px">
-            <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 6px">Prejuízo projetado</div>
-            <div style="font-size: 13px; color: color-mix(in srgb, var(--color-text) 55%, transparent)">em 12 meses</div>
-            <div class="calc-loss" style="margin-top: 18px; font-family: var(--font-heading); font-size: clamp(30px, 4.4vw, 44px); line-height: 1.06; letter-spacing: -0.035em">{{ prejuizoAno }}</div>
-            <div style="height: 1px; background: var(--color-divider); margin: 26px 0 18px"></div>
-            <p style="margin: 0; font-size: 13.5px; line-height: 1.55; color: color-mix(in srgb, var(--color-text) 65%, transparent); text-wrap: pretty">{{ resumo }}</p>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
