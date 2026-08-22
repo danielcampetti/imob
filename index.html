@@ -263,6 +263,34 @@
   @media (max-width: 620px) {
     .preco-faixa { grid-template-columns: 1fr !important; gap: 26px !important; padding: 32px 26px !important; margin-top: 48px !important }
   }
+
+  /* ---- Protecao de dados ----
+     Portada de "Proteção de dados/Protecao de Dados.dc.html". Os cartoes nao
+     usam o .card do design system: aquele e um cartao pequeno, sem borda e
+     com menos da metade do respiro deste. */
+  .dados-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: stretch }
+  .dados-card {
+    display: flex; flex-direction: column; gap: 14px; padding: 26px;
+    border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+    background: var(--color-surface); box-shadow: var(--shadow-sm);
+  }
+  .dados-card svg { color: color-mix(in srgb, var(--color-text) 55%, transparent) }
+  .dados-card h3 { margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: 16px; line-height: 1.3 }
+  .dados-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 68%, transparent); text-wrap: pretty }
+  .dados-card.is-destaque { border-color: var(--color-accent-700); background: var(--color-accent-900) }
+  .dados-card.is-destaque svg { color: var(--color-accent) }
+  .dados-card.is-destaque p { color: color-mix(in srgb, var(--color-text) 80%, transparent) }
+  .dados-rodape {
+    margin: 40px 0 0; padding-top: 22px; border-top: 1px solid var(--color-divider);
+    max-width: 68ch; font-size: 13.5px; line-height: 1.6; text-wrap: pretty;
+    color: color-mix(in srgb, var(--color-text) 58%, transparent);
+  }
+  @media (max-width: 1040px) {
+    .dados-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 18px !important }
+  }
+  @media (max-width: 620px) {
+    .dados-grid { grid-template-columns: 1fr !important }
+  }
 </style>
 </helmet>
 
@@ -720,6 +748,41 @@
       </div>
     </section>
   </sc-if>
+
+  <section id="dados" style="max-width: 1180px; margin: 0 auto; padding: 0 32px 104px">
+    <div style="height: 1px; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent); margin-bottom: 56px"></div>
+    <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">Proteção de dados</div>
+    <h2 style="font-size: 36px; max-width: 24ch; margin: 0 0 16px; letter-spacing: -0.025em">Seus leads são seus.</h2>
+    <p style="max-width: 62ch; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 44px; text-wrap: pretty">A carteira de contatos é o ativo da sua imobiliária. O contrato diz isso por escrito.</p>
+
+    <div class="dados-grid">
+      <article class="dados-card">
+        <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"></path><path d="M14 3v4h4"></path><path d="M9.5 13h5"></path><path d="M9.5 16.5h3"></path></svg>
+        <h3>Propriedade em contrato</h3>
+        <p>Conversas, contatos e histórico pertencem à imobiliária, com cláusula explícita.</p>
+      </article>
+
+      <article class="dados-card">
+        <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v12c0 1.66 3.13 3 7 3s7-1.34 7-3V6"></path><path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3"></path></svg>
+        <h3>Banco dedicado</h3>
+        <p>Cada imobiliária tem seu próprio banco de dados. Nada é compartilhado entre clientes.</p>
+      </article>
+
+      <article class="dados-card">
+        <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10V7.5a7 7 0 0 1 14 0V10"></path><rect x="4" y="10" width="16" height="10.5" rx="1.5"></rect><path d="M12 14v3"></path></svg>
+        <h3>Acesso controlado</h3>
+        <p>Cada corretor vê apenas o que lhe compete, com registro de quem acessou o quê.</p>
+      </article>
+
+      <article class="dados-card is-destaque">
+        <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h7"></path><path d="M15.5 8.5 19 12l-3.5 3.5"></path><path d="M19 12h-9"></path></svg>
+        <h3>Saída sem retenção</h3>
+        <p>Cancelou? Exporta tudo em formato aberto e os dados são eliminados.</p>
+      </article>
+    </div>
+
+    <p class="dados-rodape">Conformidade com a LGPD, com base legal definida para o tratamento e atendimento aos direitos do titular.</p>
+  </section>
 
   <section id="preco" style="max-width: 1180px; margin: 0 auto; padding: 0 32px 104px">
     <div style="height: 1px; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent); margin-bottom: 56px"></div>
