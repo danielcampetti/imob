@@ -27,6 +27,7 @@
 <script src="../image-slot.js"></script>
 <script src="../funil-vazando.js"></script>
 <script src="../como-funciona.js"></script>
+<script src="../globo-escala.js"></script>
 <style>
   @keyframes bubbleIn { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
   @keyframes dotPulse { 0%,60%,100% { opacity: .25 } 30% { opacity: 1 } }
@@ -291,6 +292,44 @@
   }
   @media (max-width: 620px) {
     .dados-grid { grid-template-columns: 1fr !important }
+  }
+
+  /* ---- Escala (globo de reticula) ----
+     Portada de "Globo de retícula/Escala.dc.html". Quem desenha o globo e
+     sobe os numeros e o globo-escala.js; aqui ficam a casca e os estados que
+     ele liga. O globo e a dica nascem dentro do componente, entao sem JS a
+     secao fecha com o texto e os numeros ja escritos, sem quadrado vazio. */
+  .escala-palco { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 56px }
+  .escala-globo {
+    width: clamp(240px, 68vw, 420px); aspect-ratio: 1;
+    touch-action: pan-y; cursor: grab; user-select: none; -webkit-tap-highlight-color: transparent;
+    transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 900ms ease;
+  }
+  .escala.is-zoom .escala-globo { transform: scale(1.04); opacity: 0.9 }
+  .escala-globo:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: 50% }
+  .escala-dica { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 42%, transparent); transition: opacity 400ms ease }
+  .escala-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1) }
+  .escala-stats.is-armado { opacity: 0; transform: scale(0.94) translateY(10px) }
+  .escala-card {
+    display: flex; flex-direction: column; gap: 10px; padding: 28px;
+    border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+    background: var(--color-surface); box-shadow: var(--shadow-sm);
+  }
+  .escala-card.is-destaque { border-color: var(--color-accent-800); background: linear-gradient(180deg, var(--color-accent-900) 0%, var(--color-surface) 100%) }
+  .escala-rotulo { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: color-mix(in srgb, var(--color-text) 50%, transparent) }
+  .escala-card.is-destaque .escala-rotulo { color: var(--color-accent-300) }
+  .escala-num { font-family: var(--font-heading); font-weight: 500; font-size: clamp(34px, 4.4vw, 46px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--color-text) 88%, transparent) }
+  .escala-card.is-destaque .escala-num { color: var(--color-accent-200) }
+  .escala-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 60%, transparent); text-wrap: pretty }
+  .escala-nota { margin: 26px 0 0; font-size: 12px; line-height: 1.6; color: color-mix(in srgb, var(--color-text) 45%, transparent) }
+  /* tres cartoes nao partem em duas colunas sem deixar um orfao: de 3 vai
+     direto para 1 */
+  @media (max-width: 720px) {
+    .escala-stats { grid-template-columns: 1fr !important; gap: 16px !important }
+    .escala-palco { margin-bottom: 44px !important }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .escala-globo, .escala-stats { transition: none !important }
   }
 </style>
 </helmet>
@@ -783,6 +822,39 @@
     </div>
 
     <p class="dados-rodape">Conformidade com a LGPD, com base legal definida para o tratamento e atendimento aos direitos do titular.</p>
+  </section>
+
+  <section id="escala" class="escala" style="max-width: 1180px; margin: 0 auto; padding: 0 32px 104px">
+    <div style="height: 1px; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent); margin-bottom: 56px"></div>
+    <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">Escala</div>
+    <h2 style="font-size: 36px; max-width: 24ch; margin: 0 0 16px; letter-spacing: -0.025em">Seu marketing pode crescer. Sua equipe não.</h2>
+    <p style="max-width: 62ch; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 44px; text-wrap: pretty">Anuncie para onde quiser. Todo contato é atendido e qualificado antes de chegar no corretor.</p>
+
+    <div class="escala-palco">
+      <x-import component-from-global-scope="GloboEscala" hint-size="420px,420px"></x-import>
+    </div>
+
+    <!-- os numeros ficam escritos aqui: o script zera e sobe de novo, mas
+         quem chegar sem JS ainda le o valor final -->
+    <div class="escala-stats">
+      <div class="escala-card is-destaque">
+        <span class="escala-rotulo">Contatos recebidos</span>
+        <span class="escala-num" data-escala-conta="312">312</span>
+        <p>no período ilustrado</p>
+      </div>
+      <div class="escala-card is-destaque">
+        <span class="escala-rotulo">Atendidos na hora</span>
+        <span class="escala-num" data-escala-conta="312">312</span>
+        <p>pelo ImobiAtende, no WhatsApp</p>
+      </div>
+      <div class="escala-card">
+        <span class="escala-rotulo">Corretores no atendimento</span>
+        <span class="escala-num">3</span>
+        <p>o mesmo time de sempre</p>
+      </div>
+    </div>
+
+    <p class="escala-nota">Ilustração de comportamento — não representa dados de clientes.</p>
   </section>
 
   <section id="preco" style="max-width: 1180px; margin: 0 auto; padding: 0 32px 104px">
