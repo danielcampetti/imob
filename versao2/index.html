@@ -28,6 +28,7 @@
 <script src="../funil-vazando.js"></script>
 <script src="../como-funciona.js"></script>
 <script src="../globo-escala.js"></script>
+<script src="../idiomas-conversa.js"></script>
 <style>
   @keyframes bubbleIn { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
   @keyframes dotPulse { 0%,60%,100% { opacity: .25 } 30% { opacity: 1 } }
@@ -296,6 +297,68 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .escala-globo, .escala-stats { transition: none !important }
+  }
+
+  /* ---- Idiomas ----
+     Portada de "Seção idiomas/Idiomas.dc.html". O texto fica no HTML da
+     pagina; as bandeiras e o celular nascem dentro do idiomas-conversa.js,
+     entao sem JS a secao fecha so com o argumento, sem moldura vazia. */
+  /* duas colunas iguais, como no artboard: em menos que isso as seis
+     bandeiras quebram em duas fileiras desiguais */
+  .idiomas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center }
+  .idiomas-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px }
+  .idiomas-lista li { display: grid; grid-template-columns: 20px 1fr; gap: 14px; align-items: start; font-size: 15px; line-height: 1.55 }
+  .idiomas-lista svg { margin-top: 2px; fill: var(--color-accent) }
+  .idiomas-nota { margin: 26px 0 0; font-size: 13.5px; color: color-mix(in srgb, var(--color-text) 45%, transparent) }
+
+  /* o <x-import> e um elemento desconhecido para o CSS, entao nasce inline:
+     como celula da grade ele precisa virar bloco */
+  .idiomas-grid > x-import { display: block; min-width: 0 }
+  .idiomas-palco { display: flex; flex-direction: column; align-items: center; gap: 28px; min-width: 0 }
+  .idiomas-bandeiras { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px }
+  .idiomas-bandeira {
+    display: flex; align-items: center; gap: 8px; padding: 5px 12px; cursor: pointer;
+    font-family: var(--font-heading); font-weight: 500; font-size: 12px; letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--color-text) 55%, transparent);
+    background: transparent; border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .idiomas-bandeira:hover { color: var(--color-text); border-color: var(--color-accent-700) }
+  .idiomas-bandeira[aria-pressed="true"] { color: var(--color-accent-100); background: var(--color-accent-800); border-color: var(--color-accent) }
+  .idiomas-bandeira:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px }
+  .idiomas-bandeira svg { display: block; border-radius: 2px }
+
+  .idiomas-fone { width: 100%; max-width: 352px; padding: 8px; border-radius: 30px; background: var(--color-neutral-900); box-shadow: var(--shadow-md) }
+  .idiomas-tela { display: flex; flex-direction: column; height: 468px; border-radius: 24px; overflow: hidden; background: #10141a }
+  .idiomas-topo { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--color-neutral-900); border-bottom: 1px solid var(--color-divider) }
+  .idiomas-avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--color-accent-800); color: var(--color-accent-100); display: grid; place-items: center; font-size: 12px }
+  .idiomas-contato { display: flex; flex-direction: column; line-height: 1.25 }
+  .idiomas-contato span:first-child { font-size: 13px; color: var(--color-neutral-100) }
+  .idiomas-contato span:last-child { font-size: 11px; color: var(--color-accent-300) }
+  /* as bolhas se acumulam de baixo para cima, como numa conversa de verdade */
+  .idiomas-fluxo { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 24px 14px; overflow: hidden }
+  .idiomas-linha { display: flex; justify-content: flex-start }
+  .idiomas-linha.is-meu { justify-content: flex-end }
+  .idiomas-bolha {
+    max-width: 78%; padding: 10px 14px; font-size: 13.5px; line-height: 1.45;
+    border-radius: var(--radius-lg); border-bottom-left-radius: var(--radius-sm);
+    background: var(--color-neutral-900); color: var(--color-neutral-200); box-shadow: var(--shadow-sm);
+    transition: opacity .19s ease, transform .19s ease;
+  }
+  .idiomas-linha.is-meu .idiomas-bolha { border-bottom-left-radius: var(--radius-lg); border-bottom-right-radius: var(--radius-sm); background: var(--color-accent-800); color: var(--color-accent-100) }
+  /* o meio da troca de idioma: sai tudo junto e volta escrito na lingua nova */
+  .idiomas-fluxo.is-saindo .idiomas-bolha { opacity: 0; transform: translateY(4px) }
+  .idiomas-digitando { display: flex; align-items: center; gap: 4px; padding: 11px 14px; border-radius: var(--radius-lg); background: var(--color-neutral-900); box-shadow: var(--shadow-sm) }
+  .idiomas-digitando span { width: 5px; height: 5px; border-radius: 50%; background: var(--color-neutral-300); animation: dotPulse 1.1s infinite }
+  .idiomas-digitando span:nth-child(2) { animation-delay: .15s }
+  .idiomas-digitando span:nth-child(3) { animation-delay: .3s }
+
+  @media (max-width: 980px) {
+    .idiomas-grid { grid-template-columns: 1fr !important; gap: 44px !important }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .idiomas-bolha, .idiomas-bandeira { transition: none !important }
+    .idiomas-digitando span { animation: none !important }
   }
 </style>
 </helmet>
@@ -820,6 +883,37 @@
     </div>
 
     <p class="escala-nota">Ilustração de comportamento — não representa dados de clientes.</p>
+  </section>
+
+  <section id="idiomas" style="max-width: 1180px; margin: 0 auto; padding: 0 32px 104px">
+    <div style="height: 1px; background: linear-gradient(to right, transparent, var(--color-divider) 48px, var(--color-divider) calc(100% - 48px), transparent); margin-bottom: 56px"></div>
+
+    <div class="idiomas-grid">
+      <div>
+        <div style="font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-accent-400); margin-bottom: 18px">Idiomas</div>
+        <h2 style="font-size: 36px; max-width: 22ch; margin: 0 0 16px; letter-spacing: -0.025em">O primeiro contato não pode esbarrar no idioma.</h2>
+        <p style="max-width: 54ch; color: color-mix(in srgb, var(--color-text) 70%, transparent); margin: 0 0 32px; text-wrap: pretty">Um comprador de Miami, Milão ou Frankfurt manda mensagem de madrugada, no idioma dele. O ImobiAtende responde na hora, entende o que ele procura e qualifica antes de acionar o corretor.</p>
+
+        <ul class="idiomas-lista">
+          <li>
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 256 256"><path d="M104,192a8,8,0,0,1-5.66-2.34l-56-56a8,8,0,0,1,11.32-11.32L104,172.69,208.34,68.34a8,8,0,0,1,11.32,11.32l-110,110A8,8,0,0,1,104,192Z"></path></svg>
+            <span>Seis idiomas: português, espanhol, inglês, italiano, alemão e francês</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 256 256"><path d="M104,192a8,8,0,0,1-5.66-2.34l-56-56a8,8,0,0,1,11.32-11.32L104,172.69,208.34,68.34a8,8,0,0,1,11.32,11.32l-110,110A8,8,0,0,1,104,192Z"></path></svg>
+            <span>Detecta o idioma sozinho, sem configuração</span>
+          </li>
+          <li>
+            <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 256 256"><path d="M104,192a8,8,0,0,1-5.66-2.34l-56-56a8,8,0,0,1,11.32-11.32L104,172.69,208.34,68.34a8,8,0,0,1,11.32,11.32l-110,110A8,8,0,0,1,104,192Z"></path></svg>
+            <span>Entrega o resumo ao corretor em português, com o idioma do cliente sinalizado</span>
+          </li>
+        </ul>
+
+        <p class="idiomas-nota">A partir daí, a conversa é do corretor.</p>
+      </div>
+
+      <x-import component-from-global-scope="IdiomasConversa" hint-size="520px,560px"></x-import>
+    </div>
   </section>
 
   <section id="demo" style="background: linear-gradient(180deg, color-mix(in srgb, var(--color-section) 85%, var(--color-bg)) 0%, var(--color-bg) 100%)">
